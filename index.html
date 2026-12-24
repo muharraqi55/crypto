@@ -6776,7 +6776,23 @@ function rememberQuote22(symbol,result) {
 }
 function freshQuote22(symbol){const q=quoteMeta[symbol];return !!(q&&positive22(q.price)&&!q.stale&&q.time&&Date.now()-q.time<=120000);}
 function sellPrice22(symbol){return freshQuote22(symbol)?positive22(currentMarketPrices[symbol]):0;}
-function saveQuotes22(){try{window.portStore.setItem(V22_QUOTES_KEY,JSON.stringify(quoteMeta));}catch(e){}}
+function saveQuotes22(){
+ const out=Object.create(null);
+ for(const k of Object.keys(allCoinData)){
+  const q=quoteMeta[k],price=positive22(currentMarketPrices[k])||positive22(q?.price);
+  if(price)out[k]={price,time:Number(q?.time)||0,stale:!!q?.stale};
+ }
+ window.portStore.setItem(V22_QUOTES_KEY,JSON.stringify(out));
+}
+window.refreshCloudQuotes=()=>{
+ const entries=JSON.parse(window.portStore.getItem(V22_QUOTES_KEY)||'{}');
+ for(const k of Object.keys(allCoinData)){
+  const q=entries[k];if(q?.price>0&&(!currentMarketPrices[k]||q.time>(quoteMeta[k]?.time||0))){
+   currentMarketPrices[k]=q.price;quoteMeta[k]={...q,stale:true};
+  }
+ }
+ updateSummaryTable();
+};
 function loadQuotes22(){try{const q=JSON.parse(window.portStore.getItem(V22_QUOTES_KEY)||'{}');for(const sym of Object.keys(allCoinData)){if(positive22(q[sym]?.price)){quoteMeta[sym]={...q[sym],stale:true};currentMarketPrices[sym]=Number(q[sym].price);}}}catch(e){}}
 function quoteInfo22(symbol){const q=quoteMeta[symbol];return q?.time?new Date(q.time).toLocaleString(currentLang==='en'?'en-US':'ar-BH'):'—';}
 function renderTotals22(totals){
@@ -7351,7 +7367,7 @@ async function fetchSinglePrice(symbol){
  if(!p){p=fetchSinglePriceRaw22(symbol).finally(()=>quotePending22.delete(key));quotePending22.set(key,p);}
  const result=await p;
  const r={...result,symbol};
- if(positive22(r.price)){r.time=r.time||Date.now();rememberQuote22(symbol,r);saveQuotes22();}
+ if(positive22(r.price)){r.time=r.time||Date.now();rememberQuote22(symbol,r);if(!priceRefreshPromise)saveQuotes22();}
  return r;
 }
 async function fetchAllPrices(isAutoRefresh=false){
@@ -9495,6 +9511,7 @@ window.portRender=()=>{
  const prices={...currentMarketPrices};
  loadAllDataFromLocalStorage();loadCashFromStorage();loadSavedEstimatePrices();loadProfileSettings();loadExchangeSettings();loadPriceAlerts();
  for(const k of Object.keys(allCoinData))if(prices[k])currentMarketPrices[k]=prices[k];
+ window.refreshCloudQuotes();
  currentSummaryAssetFilter=window.portStore.getItem(LS_KEY_SUMMARY_FILTER)||'all';
  document.querySelectorAll('.asset-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===currentSummaryAssetFilter));
  if(allCoinData[previous])activeCoinSymbol=previous;
@@ -9551,9 +9568,9 @@ el('Forgot').onclick=act(async()=>{await B.sendPasswordResetEmail(auth,email());
 el('Verify').onclick=act(async()=>{await B.sendEmailVerification(auth.currentUser);msg('راجع بريدك ثم اضغط تحديث · Verify then reload')});
 el('Password').onclick=async()=>{try{await B.sendPasswordResetEmail(auth,auth.currentUser.email);alert(tr('راجع بريدك','Check your email'))}catch(e){alert(e.code)}};
 let uid,ref,rev=0,ready=false,dirty=false,busy=false,blocked=false,timer,waiting=null,last=null,stops=[],down=false;
-const cacheKeys=['muharraqi_quotes_v22','muharraqi_portfolio_history','muharraqi_notifications'];
+const cacheKeys=['muharraqi_portfolio_history','muharraqi_notifications'];
 const localPrefs=['cryptoTrackerUniversal_v41_expanded_coins','sectionToggleStates','sectionColors','muharraqi_lang_v1','muharraqi_currency_v1','muharraqi_privacy_mode','cryptoTrackerUniversal_v41_theme','muharraqi_welcome_v22'];
-const keys={capital:[],trades:['cryptoTrackerUniversal_v41_data','cryptoTrackerUniversal_v41_cash','cryptoTrackerUniversal_v41_cash_history','cryptoTrackerUniversal_v41_sales_cash_history','cryptoTrackerUniversal_v41_estimate_prices','muharraqi_summary_filter_v1','muharraqi_profile_settings','muharraqi_pro_settings','muharraqi_price_alerts'],summary:['muharraqi_portfolio_table_v1','muharraqi_summary_settings_v1']};
+const keys={capital:[],trades:['cryptoTrackerUniversal_v41_data','cryptoTrackerUniversal_v41_cash','cryptoTrackerUniversal_v41_cash_history','cryptoTrackerUniversal_v41_sales_cash_history','cryptoTrackerUniversal_v41_estimate_prices','muharraqi_summary_filter_v1','muharraqi_profile_settings','muharraqi_pro_settings','muharraqi_price_alerts','muharraqi_quotes_v22'],summary:['muharraqi_portfolio_table_v1','muharraqi_summary_settings_v1']};
 const names={capital:'إدارة رأس المال',trades:'الصفقات',summary:'ملخص المحفظة'};
 const own=keys[site],mem=Object.create(null),source=Object.create(null);
 const pending=()=>dirty||busy||!!window.cmPending?.();
@@ -9566,9 +9583,16 @@ window.cmPush=()=>{changed();return true};
 window.portKeys=()=>Object.keys(mem);
 window.portStore={
  getItem(k){return (site==='summary'&&keys.trades.includes(k)?source:mem)[k]??null},
- setItem(k,v){if(site==='summary'&&keys.trades.includes(k))return;v=String(v);if(mem[k]===v)return;mem[k]=v;if(cacheKeys.includes(k))try{window.portSession.setItem(k,v)}catch{}if(localPrefs.includes(k))localStorage.setItem("prefs/"+uid+"/"+k,v);if(own.includes(k))changed()},
+ setItem(k,v){if(site==='summary'&&keys.trades.includes(k))return;v=String(v);if(mem[k]===v)return;
+ if(k==='muharraqi_quotes_v22'&&(!mem[keys.trades[0]]||waiting||blocked))return;
+ mem[k]=v;if(cacheKeys.includes(k))try{window.portSession.setItem(k,v)}catch{}if(localPrefs.includes(k))localStorage.setItem("prefs/"+uid+"/"+k,v);if(own.includes(k))changed()},
  removeItem(k){if(k in mem){delete mem[k];if(cacheKeys.includes(k))window.portSession.removeItem(k);if(localPrefs.includes(k))localStorage.removeItem("prefs/"+uid+"/"+k);if(own.includes(k))changed()}}
 };
+const qkey='muharraqi_quotes_v22';
+function samePositions(a,b){
+ const ks=own.filter(k=>k!==qkey);
+ return JSON.stringify(pick(JSON.parse(a||'{}'),ks))===JSON.stringify(pick(JSON.parse(b||'{}'),ks))
+}
 function checkSize(data){if(new TextEncoder().encode(data).length>1030000)throw Error('حجم البيانات يتجاوز حد المستند')}
 async function flush(){
  if(!dirty||busy||!ready||blocked||deleting)return;
@@ -9613,7 +9637,13 @@ function watch(k){
   try{
    if(k===site){
     if(!d&&rev){ready=false;blocked=true;dirty=false;window.cmDiscard?.();document.documentElement.classList.add('locked');location.reload();return}
-    if(d&&d.rev>rev){waiting=d;receive()}
+    if(d&&d.rev>rev){
+     if(!busy&&samePositions(last,d.payload)){
+      const next=JSON.parse(d.payload);
+      if(!dirty){mem[qkey]=next[qkey]||'{}';window.refreshCloudQuotes()}
+      last=d.payload;rev=d.rev;waiting=null;syncText()
+     }else{waiting=d;receive()}
+    }
    }else window.portSource(k,d?.payload??null,source);
   }catch(e){console.error(e);down=true;syncText()}
  },e=>{down=true;if(k!==site)window.portSource(k,null,source);syncText()}))
@@ -9630,7 +9660,7 @@ window.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 el('Out').onclick=el('Exit').onclick=async()=>{await flush();if(pending())return alert(tr('أكمل المزامنة أولًا','Sync first'));await B.signOut(auth)};
 el('Move').onclick=async()=>{
  if(rev||pending()||waiting||!ready)return err('يتطلب النقل مساحة سحابية فارغة ومزامنة مكتملة');
- const data=site==='capital'?localStorage.getItem('cm_stable_data_v1'):JSON.stringify(Object.fromEntries(own.map(k=>[k,localStorage.getItem(k)]).filter(([k,v])=>v!==null)));
+ const data=site==='capital'?localStorage.getItem('cm_stable_data_v1'):JSON.stringify(Object.fromEntries(own.filter(k=>k!==qkey).map(k=>[k,localStorage.getItem(k)]).filter(([k,v])=>v!==null)));
  try{
   const obj=JSON.parse(data);
   if(!obj||(site==='capital'?!obj.years:site==='trades'?!JSON.parse(obj[own[0]]||'null')?.coins&&!obj[own[1]]:!Array.isArray(JSON.parse(obj[own[0]]||'null'))))return err('لم أجد بيانات قديمة هنا. افتح الموقع في المتصفح والنطاق الأصليين أو استخدم الاستيراد.');
