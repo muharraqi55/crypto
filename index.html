@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html class="locked" lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3004,7 +3004,83 @@ body.financial-privacy .v22-analytics .value{filter:blur(8px)}
 
 <style>@media print { body.lang-en #printReport { direction:ltr !important; } body.lang-en #printReport .pdf-title-bar { direction:ltr; } }</style>
 </head>
-<body>
+<body><style>
+html.locked body>*:not(#cmGate),#cmGate[hidden],#cmGate [hidden],#cmPanel [hidden],#saveIndicator{display:none!important}
+#cmGate{position:fixed;inset:0;overflow:auto;z-index:2147483647;background:radial-gradient(ellipse at 80% 20%,#12443f,transparent 52%),#07141f;display:grid;padding:24px;color:#edf8f7;line-height:1.7}
+#cmWrap{margin:auto;width:min(900px,100%);display:grid;grid-template-columns:1fr 1fr;border:1px solid #ffffff21;border-radius:28px;background:#101f2d;box-shadow:0 30px 100px #0005;overflow:hidden;direction:rtl}
+#cmArt{position:relative;overflow:hidden;background:linear-gradient(145deg,#135950,#0c2933);padding:48px 36px;isolation:isolate}
+#cmArt svg{position:absolute;bottom:0;inset-inline-start:0;width:100%;z-index:-1}
+#cmArt strong{font:600 12px system-ui;letter-spacing:3px;color:#94f4d5}
+#cmArt h2{font-size:32px;margin:24px 0 8px;color:white}
+#cmArt p{color:#c3e3df;font-size:16px}
+#cmForm{padding:38px;align-self:center}
+#cmForm h2,#cmPanel h2{font-size:24px;color:inherit;margin:0 0 16px}
+#cmForm label{display:block;margin:14px 0;font-size:14px}
+#cmForm input,#cmPanel input{width:100%;background:#091824;color:white;border:1px solid #395060;border-radius:12px;padding:13px;margin-top:6px;font:16px system-ui;box-sizing:border-box}
+#cmForm input:focus,#cmPanel input:focus{outline:2px solid #61e1bf}
+#cmForm button,#cmPanel button,#cmAccount{cursor:pointer;font:inherit;border:none;border-radius:11px;padding:10px 14px;background:transparent;color:#75e5c6}
+#cmForm button:hover,#cmPanel button:hover{background:#ffffff12}
+#cmForm button[type=submit],#cmReload{background:#69e2bf!important;color:#062c2b!important;font-weight:bold;width:100%;padding:13px;margin:14px 0 8px}
+#cmForm button[type=submit]:hover{filter:brightness(1.08)}
+#cmForm #cmForgot{padding:0;font-size:13px}
+#cmJoin{display:block;margin:auto}
+#cmMsg,#cmErr{color:#ffcc96;font-size:14px;overflow-wrap:anywhere}
+#cmForm #cmLang{float:inline-end;font:13px system-ui;border:1px solid #395060;padding:6px 10px}
+#cmPanel{margin:auto;color:#edf8f7;background:#102332;border:1px solid #365261;border-radius:22px;padding:24px;width:min(380px,92vw);line-height:1.7;box-shadow:0 18px 72px #0007}
+#cmPanel::backdrop{background:#020d18aa;backdrop-filter:blur(4px)}
+#cmPanel button{display:block;width:100%;text-align:start;color:#e2f3fa}
+#cmPanel #cmClose{float:inline-end;width:auto;padding:3px 12px;font:22px system-ui}
+#cmUser{display:block;overflow-wrap:anywhere;color:#9bbac9;margin-bottom:16px}
+#cmPanel #cmErase,#cmPanel #cmConfirm{color:#ff9797;border-top:1px solid #ffffff18;margin-top:10px}
+#cmPanel #cmConfirm{background:#922f40;color:white;text-align:center}
+#cmAccount{display:flex;align-items:center;gap:8px;background:var(--panel2);color:var(--accent);border:1px solid var(--line);font-size:13px;padding:4px 10px;max-width:100%}
+#cmAvatar{display:grid;place-items:center;border-radius:50%;width:29px;height:29px;color:#052c28;background:#79dfc2;font:bold 15px system-ui;flex:none}
+#cmStatus{font-size:12px;overflow-wrap:anywhere}
+#cmBox{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:720px){#cmGate{padding:14px}#cmWrap{grid-template-columns:1fr;max-width:430px}#cmArt{padding:20px 24px}#cmArt h2{font-size:23px;margin:4px 0}#cmArt p{display:none}#cmArt svg{width:40%;opacity:.45;left:0;right:auto}#cmForm{padding:24px}#cmBox{justify-content:space-between;width:100%}}
+@media print{#cmAccount,#cmPanel{display:none!important}}
+</style>
+<section id="cmGate"><div id="cmWrap">
+<div id="cmArt"><strong>CAPITAL MANAGER</strong><h2 data-cm="متابعة الصفقات|Trades"></h2><p data-cm="تابع دخلك ومصروفاتك ومدخراتك من أي جهاز.|Track income, spending and savings across devices."></p>
+<svg viewBox="0 0 440 270" aria-hidden="true"><defs><linearGradient id="mint" x2="0" y2="1"><stop stop-color="#6ef4cb" stop-opacity=".42"/><stop offset="1" stop-color="#6ef4cb" stop-opacity="0"/></linearGradient></defs>
+<g stroke="#b9ffe5" opacity=".1"><path d="M0 70H440M0 130H440M0 190H440M0 250H440M70 40V270M170 40V270M270 40V270M370 40V270"/></g>
+<path fill="url(#mint)" d="M0 210Q55 210 111 155T220 139T330 95L392 40V270H0Z"/>
+<path stroke="#74ebc4" stroke-width="4" fill="none" d="M0 210Q55 210 111 155T220 139T330 95L392 40"/><circle cx="392" cy="40" r="18" fill="#ffd88533"/><circle cx="392" cy="40" r="8" fill="#ffd885"/></svg></div>
+<form id="cmForm"><button type="button" id="cmLang" data-cm="EN|عربي"></button><h2 id="cmTitle" data-cm="تسجيل الدخول|Sign in"></h2>
+<div id="cmFields">
+<label><span data-cm="البريد الإلكتروني|Email"></span><input id="cmMail" dir="ltr" type="email" placeholder="name@example.com" autocomplete="username" required></label>
+<label><span data-cm="كلمة المرور|Password"></span><input id="cmPass" dir="ltr" type="password" placeholder="••••••••" autocomplete="current-password" required></label>
+<button type="button" id="cmForgot" data-cm="نسيت كلمة المرور؟|Forgot password?"></button>
+<button type="submit" id="cmEnter" data-cm="تسجيل الدخول|Sign in"></button>
+<button type="button" id="cmJoin" data-cm="إنشاء حساب جديد|Create an account"></button></div>
+<p id="cmMsg" role="status">…</p>
+<button type="button" id="cmVerify" hidden data-cm="إعادة إرسال رابط التحقق|Resend verification"></button>
+<button type="button" id="cmReload" hidden data-cm="تحديث|Reload"></button>
+<button type="button" id="cmExit" hidden data-cm="تسجيل الخروج|Sign out"></button>
+</form></div></section>
+<dialog id="cmPanel" aria-labelledby="cmHeading">
+<button id="cmClose" aria-label="Close">×</button><h2 id="cmHeading" data-cm="حسابي|My account"></h2><bdi id="cmUser"></bdi>
+<div id="cmMenu">
+<button id="cmRetry" data-cm="↻　مزامنة الآن|↻　Sync now"></button>
+<button id="cmPassword" data-cm="✉　إرسال رابط تغيير كلمة المرور|✉　Send password reset link"></button>
+<button id="cmOut" data-cm="↪　تسجيل الخروج|↪　Sign out"></button>
+<button id="cmMove" data-cm="نقل بيانات هذا المتصفح إلى حسابي|Import this browser’s old data"></button>
+<button id="cmOnly" data-cm="حذف بيانات هذا الموقع فقط|Erase this site’s data"></button>
+<button id="cmErase"  data-cm="حذف الحساب وبيانات المواقع الثلاثة|Delete account and all three sites"></button></div>
+<form id="cmDanger" hidden>
+<p id="cmWarning" data-cm="سيُحذف حسابك وبياناته المالية السحابية نهائيًا. صدّر نسخة أولًا إذا أردت الاحتفاظ بها. تبقى الملفات التي سبق تنزيلها على أجهزتك.|This permanently deletes your account and cloud data. Export a copy first. Downloaded files remain on your devices."></p>
+<label><span data-cm="أدخل كلمة المرور للتأكيد|Confirm your password"></span><input id="cmSecret" type="password" dir="ltr" autocomplete="current-password" required></label>
+<button id="cmConfirm" data-cm="تأكيد الحذف النهائي|Permanently delete"></button><button type="button" id="cmCancel" data-cm="إلغاء|Cancel"></button></form><p id="cmErr" role="alert"></p></dialog><style>
+#cmGate,#cmPanel,#cmStrip{font:15px/1.6 system-ui;box-sizing:border-box}
+#cmGate *,#cmPanel *{box-sizing:border-box}
+#cmStrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#102332;color:white;padding:6px}
+#cmStrip a{color:#d6ebe9;text-decoration:none;border-radius:8px;padding:5px 9px;font-size:13px}
+#cmStrip a[aria-current],#cmStrip a:hover{background:#22534f;color:#abffdb}
+#cmStrip #cmAccount{background:#142e3e;color:#8df6ce}
+#cmPanel #cmOnly{color:#ffbe88}
+#cmGate [hidden],#cmPanel [hidden],#saveIndicator{display:none!important}
+@media print{#cmStrip{display:none}}
+</style><div id="cmStrip"><button id="cmAccount" aria-haspopup="dialog"><span id="cmAvatar"></span><span data-cm="حسابي|Account"></span><span id="cmStatus" role="status"></span>⌄</button><a href="https://muharraqi55.github.io/Capital-Management/">إدارة رأس المال</a><a aria-current="page" href="https://muharraqi55.github.io/crypto/">متابعة الصفقات</a><a href="https://muharraqi55.github.io/me/index.html">ملخص المحفظة</a></div>
 
 <!-- ✅ [جديد] لودر رئيسي يظهر أثناء التحميل الأول -->
 <div id="globalLoader" aria-hidden="true">
@@ -4073,28 +4149,28 @@ body.financial-privacy .v22-analytics .value{filter:blur(8px)}
 <input type="file" id="importFile" accept=".txt,.json,application/json,text/plain" style="display: none;">
 
 <!-- ✅ [ملاحظة] هنا يبدأ كود الـ JavaScript (القسم الثالث) -->
-<script>
+<script id="cmProgram" type="text/plain">
 /* ═══════════════════════════════════════════════════════════════
    JavaScript — القسم الثالث (الجزء 1 من 3)
    ✅ تمت إزالة مفاتيح الـ API الثابتة وإضافة نظام فك التشفير
    ═══════════════════════════════════════════════════════════════ */
 
 const MY_PROXY_URL = 'https://crypto-proxy.qwqwqwzx5.workers.dev';
-const ORIGINAL_FINNHUB_API_KEY = 'db5rvuhr01qmd5lf9cl0db5rvuhr01qmd5lf9clg';
-let FINNHUB_API_KEY = sessionStorage.getItem("muharraqi_finnhub_key")||ORIGINAL_FINNHUB_API_KEY;
-const ORIGINAL_TWELVE_DATA_API_KEY = 'a0c201956c7540ceb8b1df362830b1c7';
-let TWELVE_DATA_API_KEY = sessionStorage.getItem("muharraqi_twelve_key")||ORIGINAL_TWELVE_DATA_API_KEY;
+const ORIGINAL_FINNHUB_API_KEY = '';
+let FINNHUB_API_KEY = window.portSession.getItem("muharraqi_finnhub_key")||ORIGINAL_FINNHUB_API_KEY;
+const ORIGINAL_TWELVE_DATA_API_KEY = '';
+let TWELVE_DATA_API_KEY = window.portSession.getItem("muharraqi_twelve_key")||ORIGINAL_TWELVE_DATA_API_KEY;
 
 // ✅ [جديد] متغيرات فارغة لمفاتيح API، سيتم تعبئتها عند فك تشفير pop2.json
 let EODHD_API_KEY = '';
 let INSIGHTSENTRY_API_KEY = '';
 
 // ✅ [جديد] استرجاع مفاتيح API من الجلسة إذا كانت محفوظة (لتجنب إعادة الرفع كل مرة)
-if (sessionStorage.getItem('decrypted_EODHD_KEY')) {
-    EODHD_API_KEY = sessionStorage.getItem('decrypted_EODHD_KEY');
+if (window.portSession.getItem('decrypted_EODHD_KEY')) {
+    EODHD_API_KEY = window.portSession.getItem('decrypted_EODHD_KEY');
 }
-if (sessionStorage.getItem('decrypted_INSIGHT_KEY')) {
-    INSIGHTSENTRY_API_KEY = sessionStorage.getItem('decrypted_INSIGHT_KEY');
+if (window.portSession.getItem('decrypted_INSIGHT_KEY')) {
+    INSIGHTSENTRY_API_KEY = window.portSession.getItem('decrypted_INSIGHT_KEY');
 }
 
 const INSIGHTSENTRY_BASE = 'https://api.insightsentry.com';
@@ -4169,7 +4245,7 @@ let __validateSessionToken = 0;
 const __actionLocks = new Set();
 const LS_KEY_SUMMARY_FILTER = 'muharraqi_summary_filter_v1';
 let currentSummaryAssetFilter = (function() {
-    try { return localStorage.getItem(LS_KEY_SUMMARY_FILTER) || 'all'; } catch(e) { return 'all'; }
+    try { return window.portStore.getItem(LS_KEY_SUMMARY_FILTER) || 'all'; } catch(e) { return 'all'; }
 })();
 let lastFetchResults = { timestamp: null, success: [], failed: [] };
 
@@ -4257,7 +4333,7 @@ function handleNewCoinEnter(event) {
 }
 function setSummaryAssetFilter(filter, btn) {
     currentSummaryAssetFilter = filter;
-    try { localStorage.setItem(LS_KEY_SUMMARY_FILTER, filter); } catch(e) {}
+    try { window.portStore.setItem(LS_KEY_SUMMARY_FILTER, filter); } catch(e) {}
     document.querySelectorAll('.asset-filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     updateSummaryTable();
@@ -4320,13 +4396,13 @@ let lastCashId22=0;
 function cashId22(){const used=new Set([...(cashHistory.deposits||[]),...(cashHistory.withdrawals||[]),...(salesCashHistory.deposits||[]),...(salesCashHistory.withdrawals||[])].map(r=>r.id));let id=Math.max(Date.now(),lastCashId22+1);while(used.has(id))id++;lastCashId22=id;return id;}
 function reverseLinked22(ids,fallback){
  const idSet=new Set(ids||[]), withdrawals=cashHistory.withdrawals.filter(w=>idSet.has(w.id)),deposits=cashHistory.deposits.filter(d=>idSet.has(d.id));
- if(!withdrawals.length&&!deposits.length){availableCash+=Math.max(0,fallback||0);localStorage.setItem(LS_KEY_CASH,String(availableCash));return;}
+ if(!withdrawals.length&&!deposits.length){availableCash+=Math.max(0,fallback||0);window.portStore.setItem(LS_KEY_CASH,String(availableCash));return;}
  const links=new Set(withdrawals.map(w=>w.linkedSalesWithdrawalId).filter(Boolean));
  const manualRefund=withdrawals.reduce((n,w)=>n+Number(w.cashPortion??w.amount),0)-deposits.reduce((n,d)=>n+Number(d.amount),0);
  availableCash+=manualRefund;
  // A missing linked withdrawal was already reversed: do not refund it again.
  salesCashHistory.withdrawals=salesCashHistory.withdrawals.filter(w=>!links.has(w.id));
- removeLinkedCashRecords(ids);saveSalesCashHistory();localStorage.setItem(LS_KEY_CASH,String(availableCash));
+ removeLinkedCashRecords(ids);saveSalesCashHistory();window.portStore.setItem(LS_KEY_CASH,String(availableCash));
 }
 function canReverseSales22(sales,ids=[]){
  const links=new Set(cashHistory.withdrawals.filter(w=>ids.includes(w.id)).map(w=>w.linkedSalesWithdrawalId).filter(Boolean));
@@ -4387,8 +4463,8 @@ function updateEntrySectionState() {
 
 const LS_KEY_LANG = 'muharraqi_lang_v1';
 const LS_KEY_CURRENCY = 'muharraqi_currency_v1';
-let currentLang = localStorage.getItem(LS_KEY_LANG) || 'ar';
-let currentCurrency = localStorage.getItem(LS_KEY_CURRENCY) || 'USD';
+let currentLang = window.portStore.getItem(LS_KEY_LANG) || 'ar';
+let currentCurrency = window.portStore.getItem(LS_KEY_CURRENCY) || 'USD';
 
 const CURRENCIES = {
     USD: { symbol: '$',   nameAr: 'دولار أمريكي', nameEn: 'US Dollar',      rate: 1,      decimals: 2 },
@@ -4846,7 +4922,7 @@ const AR_EN_DICT = {
   "✅ تم استيراد بيانات الموقع (pop1) بنجاح.": "✅ Site data (pop1) imported successfully.",
   "✅ تم استيراد مفاتيح API (pop2) بنجاح.": "✅ API keys (pop2) imported successfully.",
   "⚠️ لم يتم اختيار أي ملف أو إدخال رابط.": "⚠️ No file selected or URL entered.",
-  "جميع البيانات محفوظة محلياً في متصفحك باستخدام localStorage": "All data is stored locally in your browser using localStorage.",
+  "تتم مزامنة الصفقات والكاش مع حسابك في Firebase": "All data is stored locally in your browser using window.portStore.",
   "📡 مصادر البيانات المعتمدة:": "📡 Supported Data Sources:",
   "• CoinGecko (عبر البروكسي)": "• CoinGecko (via proxy)",
   "• InsightSentry (البحرين)": "• InsightSentry (Bahrain)",
@@ -5018,7 +5094,7 @@ function dateLocale22(value) {
 
 function changeLanguage(lang) {
     currentLang = lang;
-    localStorage.setItem(LS_KEY_LANG, lang);
+    window.portStore.setItem(LS_KEY_LANG, lang);
     applyLanguage();
     refreshDynamicContent();
     updateActiveAssetBadge();
@@ -5037,7 +5113,7 @@ function applyLanguage() {
 }
 function changeCurrency(code) {
     currentCurrency = code;
-    localStorage.setItem(LS_KEY_CURRENCY, code);
+    window.portStore.setItem(LS_KEY_CURRENCY, code);
     refreshDynamicContent();
 }
 function refreshDynamicContent() {
@@ -5317,11 +5393,11 @@ async function processDecryption() {
             const decryptedKeys = decryptText(content, password);
             if (decryptedKeys.EODHD_API_KEY) {
                 EODHD_API_KEY = decryptedKeys.EODHD_API_KEY;
-                sessionStorage.setItem('decrypted_EODHD_KEY', EODHD_API_KEY);
+                window.portSession.setItem('decrypted_EODHD_KEY', EODHD_API_KEY);
             }
             if (decryptedKeys.INSIGHTSENTRY_API_KEY) {
                 INSIGHTSENTRY_API_KEY = decryptedKeys.INSIGHTSENTRY_API_KEY;
-                sessionStorage.setItem('decrypted_INSIGHT_KEY', INSIGHTSENTRY_API_KEY);
+                window.portSession.setItem('decrypted_INSIGHT_KEY', INSIGHTSENTRY_API_KEY);
             }
             messages.push(L22('✅ تم استيراد مفاتيح API (pop2) بنجاح.'));
         }
@@ -5340,7 +5416,7 @@ async function processDecryption() {
     if (!hasError && messages.length > 0) {
         setTimeout(() => {
             closeDecryptModal();
-            location.reload(); // إعادة التحميل لتطبيق التغييرات
+            window.cmReload(); // إعادة التحميل لتطبيق التغييرات
         }, 2000);
     }
 }
@@ -5403,7 +5479,7 @@ function addCashToWallet() {
     const amount = parseFormattedNumber(cashInput.value);
     if (amount <= 0) { showError(currentLang === 'en' ? "Please enter a valid deposit amount" : "يرجى إدخال مبلغ صحيح للإيداع"); return; }
     availableCash += amount;
-    localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+    window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
     updateCashDisplay();
     const depositRecord = { id: cashId22(), amount: amount, date: getCashRecordDate(), type: 'deposit', note: currentLang === 'en' ? 'Manual Deposit' : 'إيداع يدوي' };
     cashHistory.deposits.push(depositRecord);
@@ -5424,7 +5500,7 @@ function withdrawCashFromWallet() {
     let salesWithdrawalId = null;
     if (availableCash > 0) { deductedFromCash = Math.min(availableCash, remainingNeeded); availableCash -= deductedFromCash; remainingNeeded -= deductedFromCash; }
     if (remainingNeeded > 0.0001) { salesWithdrawalId = addSalesCashWithdrawal(remainingNeeded, currentLang === 'en' ? 'Manual Withdrawal' : 'سحب يدوي'); deductedFromSales = remainingNeeded; }
-    localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+    window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
     updateCashDisplay();
     const withdrawalRecord = { id: cashId22(), amount: amount, date: getCashRecordDate(), type: 'withdrawal', note: currentLang === 'en' ? 'Manual Withdrawal' : 'سحب يدوي', cashPortion: deductedFromCash, salesPortion: deductedFromSales, linkedSalesWithdrawalId: salesWithdrawalId };
     cashHistory.withdrawals.push(withdrawalRecord);
@@ -5498,14 +5574,14 @@ function cancelCashRecord(recordId, type, isSalesCash = false) {
         if (!isSalesCash) {
             if (amount > availableCash + 0.0001) { showError(currentLang === 'en' ? "Cannot cancel: current balance insufficient" : "لا يمكن إلغاء هذا الإيداع لأن الرصيد الحالي لا يكفي"); return; }
             availableCash -= amount;
-            localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+            window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
             updateCashDisplay();
         }
     } else {
         if (!isSalesCash) {
             const cashPortion = (record.cashPortion !== undefined && record.cashPortion !== null) ? record.cashPortion : amount;
             availableCash += cashPortion;
-            localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+            window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
             if (record.linkedSalesWithdrawalId) {
                 const salesIdx = salesCashHistory.withdrawals.findIndex(w => w.id === record.linkedSalesWithdrawalId);
                 if (salesIdx !== -1) { salesCashHistory.withdrawals.splice(salesIdx, 1); saveSalesCashHistory(); updateSalesCashHistoryDisplay(); }
@@ -5520,9 +5596,9 @@ function cancelCashRecord(recordId, type, isSalesCash = false) {
     showSuccess(currentLang === 'en' ? 'Record cancelled successfully' : 'تم إلغاء السجل بنجاح');
 }
 function loadCashFromStorage() {
-    let savedCash = localStorage.getItem(LS_KEY_CASH);
+    let savedCash = window.portStore.getItem(LS_KEY_CASH);
     if (savedCash !== null) availableCash = parseFloat(savedCash) || 0;
-    let savedCashHistory = localStorage.getItem(LS_KEY_CASH_HISTORY);
+    let savedCashHistory = window.portStore.getItem(LS_KEY_CASH_HISTORY);
     if (savedCashHistory) {
         try {
             cashHistory = JSON.parse(savedCashHistory);
@@ -5531,7 +5607,7 @@ function loadCashFromStorage() {
             updateCashHistoryDisplay();
         } catch (e) {}
     }
-    let savedSalesCashHistory = localStorage.getItem(LS_KEY_SALES_CASH_HISTORY);
+    let savedSalesCashHistory = window.portStore.getItem(LS_KEY_SALES_CASH_HISTORY);
     if (savedSalesCashHistory) {
         try {
             salesCashHistory = JSON.parse(savedSalesCashHistory);
@@ -5542,8 +5618,8 @@ function loadCashFromStorage() {
     }
     updateCashDisplay();
 }
-function saveCashHistory() { try { localStorage.setItem(LS_KEY_CASH_HISTORY, JSON.stringify(cashHistory)); } catch(e) { console.warn('saveCashHistory failed:', e); } }
-function saveSalesCashHistory() { try { localStorage.setItem(LS_KEY_SALES_CASH_HISTORY, JSON.stringify(salesCashHistory)); } catch(e) { console.warn('saveSalesCashHistory failed:', e); } }
+function saveCashHistory() { try { window.portStore.setItem(LS_KEY_CASH_HISTORY, JSON.stringify(cashHistory)); } catch(e) { console.warn('saveCashHistory failed:', e); } }
+function saveSalesCashHistory() { try { window.portStore.setItem(LS_KEY_SALES_CASH_HISTORY, JSON.stringify(salesCashHistory)); } catch(e) { console.warn('saveSalesCashHistory failed:', e); } }
 function updateCashHistoryDisplay() { updateHistoryDisplay('cashDepositHistory', cashHistory.deposits, false); updateHistoryDisplay('cashWithdrawalHistory', cashHistory.withdrawals, false); }
 function updateSalesCashHistoryDisplay() { updateHistoryDisplay('salesCashDepositHistory', salesCashHistory.deposits, true); updateHistoryDisplay('salesCashWithdrawalHistory', salesCashHistory.withdrawals, true); }
 function updateHistoryDisplay(containerId, records, isSalesCash) {
@@ -5600,7 +5676,7 @@ function deductCash(amount, note = 'خصم لصفقة') {
     let salesWithdrawalId = null;
     if (availableCash > 0) { deductedFromCash = Math.min(availableCash, remainingAmount); availableCash -= deductedFromCash; remainingAmount -= deductedFromCash; }
     if (remainingAmount > 0.0001) {
-        if (remainingAmount > availableSalesCash + 0.0001) { availableCash += deductedFromCash; localStorage.setItem(LS_KEY_CASH, availableCash.toString()); updateCashDisplay(); return false; }
+        if (remainingAmount > availableSalesCash + 0.0001) { availableCash += deductedFromCash; window.portStore.setItem(LS_KEY_CASH, availableCash.toString()); updateCashDisplay(); return false; }
         salesWithdrawalId = addSalesCashWithdrawal(remainingAmount, note);
         deductedFromSales = remainingAmount;
     }
@@ -5609,7 +5685,7 @@ function deductCash(amount, note = 'خصم لصفقة') {
     cashHistory.withdrawals.push(withdrawalRecord);
     saveCashHistory();
     updateCashHistoryDisplay();
-    localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+    window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
     updateCashDisplay();
     return withdrawalId;
 }
@@ -5623,7 +5699,7 @@ function getDefaultCoinDataStructure() {
 }
 function saveAllDataToLocalStorage() {
     const dataToSave = { coins: allCoinData, active: activeCoinSymbol };
-    try { localStorage.setItem(LS_KEY_DATA, JSON.stringify(dataToSave)); }
+    try { window.portStore.setItem(LS_KEY_DATA, JSON.stringify(dataToSave)); }
     catch (error) {
         console.error("Error saving coin data:", error);
         apiStatusDiv.textContent = currentLang === 'en' ? "Error saving data!" : "خطأ في حفظ البيانات!";
@@ -5631,7 +5707,7 @@ function saveAllDataToLocalStorage() {
     }
 }
 function loadAllDataFromLocalStorage() {
-    let savedData = localStorage.getItem(LS_KEY_DATA);
+    let savedData = window.portStore.getItem(LS_KEY_DATA);
     if (savedData) {
         try {
             const parsedData = JSON.parse(savedData);
@@ -5666,12 +5742,12 @@ function loadAllDataFromLocalStorage() {
     } else { allCoinData = {}; activeCoinSymbol = null; currentMarketPrices = {}; return false; }
 }
 function loadSavedEstimatePrices() {
-    let saved = localStorage.getItem(LS_KEY_ESTIMATE_PRICES);
+    let saved = window.portStore.getItem(LS_KEY_ESTIMATE_PRICES);
     if (saved) {
         try { savedEstimatePrices = JSON.parse(saved); if (typeof savedEstimatePrices !== 'object' || savedEstimatePrices === null) savedEstimatePrices = {}; } catch (e) { savedEstimatePrices = {}; }
     }
 }
-function saveEstimatePrices() { try { localStorage.setItem(LS_KEY_ESTIMATE_PRICES, JSON.stringify(savedEstimatePrices)); } catch (e) {} }
+function saveEstimatePrices() { try { window.portStore.setItem(LS_KEY_ESTIMATE_PRICES, JSON.stringify(savedEstimatePrices)); } catch (e) {} }
 function updateCoinSelector() {
     const previouslySelected = coinSelector.value;
     coinSelector.innerHTML = '<option value="">' + (currentLang === 'en' ? '-- Select Asset --' : '-- اختر عملة --') + '</option>';
@@ -6209,7 +6285,7 @@ function saveEntryTransaction() {
             } else {
                 const refundAmount = Math.abs(difference);
                 availableCash += refundAmount;
-                localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+                window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
                 const depositId = cashId22();
                 const refundRecord = { id: depositId, amount: refundAmount, date: getCashRecordDate(), type: 'deposit', note: (currentLang === 'en' ? 'Refund adjustment ' : 'استرجاع فرق تعديل ') + getDisplayNameFromKey(activeCoinSymbol) };
                 cashHistory.deposits.push(refundRecord);
@@ -6274,7 +6350,7 @@ function saveDCATransaction(symbol, index) {
             } else {
                 const refundAmount = Math.abs(difference);
                 availableCash += refundAmount;
-                localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+                window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
                 const depositId = cashId22();
                 const refundRecord = { id: depositId, amount: refundAmount, date: getCashRecordDate(), type: 'deposit', note: (currentLang === 'en' ? 'Refund adjustment DCA ' : 'استرجاع فرق تعديل تعزيز ') + getDisplayNameFromKey(symbol) + ' #' + (index+1) };
                 cashHistory.deposits.push(refundRecord);
@@ -6700,8 +6776,8 @@ function rememberQuote22(symbol,result) {
 }
 function freshQuote22(symbol){const q=quoteMeta[symbol];return !!(q&&positive22(q.price)&&!q.stale&&q.time&&Date.now()-q.time<=120000);}
 function sellPrice22(symbol){return freshQuote22(symbol)?positive22(currentMarketPrices[symbol]):0;}
-function saveQuotes22(){try{localStorage.setItem(V22_QUOTES_KEY,JSON.stringify(quoteMeta));}catch(e){}}
-function loadQuotes22(){try{const q=JSON.parse(localStorage.getItem(V22_QUOTES_KEY)||'{}');for(const sym of Object.keys(allCoinData)){if(positive22(q[sym]?.price)){quoteMeta[sym]={...q[sym],stale:true};currentMarketPrices[sym]=Number(q[sym].price);}}}catch(e){}}
+function saveQuotes22(){try{window.portStore.setItem(V22_QUOTES_KEY,JSON.stringify(quoteMeta));}catch(e){}}
+function loadQuotes22(){try{const q=JSON.parse(window.portStore.getItem(V22_QUOTES_KEY)||'{}');for(const sym of Object.keys(allCoinData)){if(positive22(q[sym]?.price)){quoteMeta[sym]={...q[sym],stale:true};currentMarketPrices[sym]=Number(q[sym].price);}}}catch(e){}}
 function quoteInfo22(symbol){const q=quoteMeta[symbol];return q?.time?new Date(q.time).toLocaleString(currentLang==='en'?'en-US':'ar-BH'):'—';}
 function renderTotals22(totals){
     const nodes={v22Realized:money22(totals.realized),v22Unrealized:money22(totals.pnlAmount),v22Combined:money22(totals.combined),v22Fees:money22(totals.fees)};
@@ -6797,9 +6873,9 @@ function toggleCoinDetails(symbol) {
     saveExpandedCoins();
     updateSummaryTable();
 }
-function saveExpandedCoins() { try { localStorage.setItem(LS_KEY_EXPANDED_COINS, JSON.stringify(Array.from(expandedCoins))); } catch(e) {} }
+function saveExpandedCoins() { try { window.portStore.setItem(LS_KEY_EXPANDED_COINS, JSON.stringify(Array.from(expandedCoins))); } catch(e) {} }
 function loadExpandedCoins() {
-    let savedExpandedCoins = localStorage.getItem(LS_KEY_EXPANDED_COINS);
+    let savedExpandedCoins = window.portStore.getItem(LS_KEY_EXPANDED_COINS);
     if (savedExpandedCoins) { try { expandedCoins = new Set(JSON.parse(savedExpandedCoins)); } catch (e) {} }
 }
 
@@ -6836,7 +6912,7 @@ function getCoinInfoStorageKey(baseSymbol) {
 }
 function readStoredCoinInfo(baseSymbol) {
     try {
-        const raw = localStorage.getItem(getCoinInfoStorageKey(baseSymbol));
+        const raw = window.portStore.getItem(getCoinInfoStorageKey(baseSymbol));
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (!parsed || !parsed.data || !Number.isFinite(Number(parsed.savedAt))) return null;
@@ -6845,7 +6921,7 @@ function readStoredCoinInfo(baseSymbol) {
 }
 function saveStoredCoinInfo(baseSymbol, data) {
     try {
-        localStorage.setItem(getCoinInfoStorageKey(baseSymbol), JSON.stringify({ savedAt: Date.now(), data }));
+        window.portStore.setItem(getCoinInfoStorageKey(baseSymbol), JSON.stringify({ savedAt: Date.now(), data }));
     } catch (e) {}
 }
 async function fetchJsonThroughProxy(targetUrl, timeoutMs = 10000) {
@@ -7066,7 +7142,7 @@ async function fetchTwelveDataPrice(symbol) {
     if(!TWELVE_DATA_API_KEY)return null;
     try {
         const url = 'https://api.twelvedata.com/price?symbol=' + encodeURIComponent(symbol) + '&apikey=' + TWELVE_DATA_API_KEY;
-        const fetchUrl = sessionStorage.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
+        const fetchUrl = window.portSession.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 8000);
         const response = await fetch(fetchUrl, { signal: controller.signal });
@@ -7081,7 +7157,7 @@ async function fetchFinnhubPrice(symbol) {
     if(!FINNHUB_API_KEY)return null;
     try {
         const url = 'https://finnhub.io/api/v1/quote?symbol=' + encodeURIComponent(symbol) + '&token=' + FINNHUB_API_KEY;
-        const fetchUrl = sessionStorage.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
+        const fetchUrl = window.portSession.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 8000);
         const response = await fetch(fetchUrl, { signal: controller.signal });
@@ -7141,7 +7217,7 @@ async function fetchEODHDPrice(symbol) {
     if(!EODHD_API_KEY)return null;
     try {
         const url = 'https://eodhd.com/api/real-time/' + encodeURIComponent(symbol) + '?api_token=' + EODHD_API_KEY + '&fmt=json';
-        const fetchUrl = sessionStorage.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
+        const fetchUrl = window.portSession.getItem("muharraqi_api_proxy_restored")!=="0"?MY_PROXY_URL+"?url="+encodeURIComponent(url):url;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 8000);
         const response = await fetch(fetchUrl, { signal: controller.signal });
@@ -7374,8 +7450,8 @@ function guessDecimalPlaces(price) {
 function sanitizeTxtField(value) { if (value === null || value === undefined) return ''; return String(value).replace(/\|/g, '¦').replace(/\n/g, ' ').replace(/\r/g, '').trim(); }
 
 function collectBackup22(){
- const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
- return {_meta:{app:'Muharraqi Pro Edition',version:'2.2.0',schemaVersion:3,exportDate:new Date().toISOString(),baseCurrency:'USD'},settings:{language:currentLang,currency:currentCurrency,theme:themeMode22(),privacyMode:localStorage.getItem('muharraqi_privacy_mode')||'0',summaryAssetFilter:currentSummaryAssetFilter},dateModes:{cash:cashDateMode,salesCash:salesCashDateMode,entry:entryDateMode,dca:dcaDateMode},cash:{availableCash,cashHistory,salesCashHistory},coins:{activeCoinSymbol,allCoinData,currentMarketPrices,expandedCoins:Array.from(expandedCoins),savedEstimatePrices},alerts:priceAlerts,notifications,exchangeSettings,profile:read(LS_KEY_PROFILE_SETTINGS),sectionStates:read('sectionToggleStates')||{},sectionColors:loadColorSettings(),portfolioHistory,quoteMeta};
+ const read=k=>{try{return JSON.parse(window.portStore.getItem(k)||'null');}catch(e){return null;}};
+ return {_meta:{app:'Muharraqi Pro Edition',version:'2.2.0',schemaVersion:3,exportDate:new Date().toISOString(),baseCurrency:'USD'},settings:{language:currentLang,currency:currentCurrency,theme:themeMode22(),privacyMode:window.portStore.getItem('muharraqi_privacy_mode')||'0',summaryAssetFilter:currentSummaryAssetFilter},dateModes:{cash:cashDateMode,salesCash:salesCashDateMode,entry:entryDateMode,dca:dcaDateMode},cash:{availableCash,cashHistory,salesCashHistory},coins:{activeCoinSymbol,allCoinData,currentMarketPrices,expandedCoins:Array.from(expandedCoins),savedEstimatePrices},alerts:priceAlerts,notifications,exchangeSettings,profile:read(LS_KEY_PROFILE_SETTINGS),sectionStates:read('sectionToggleStates')||{},sectionColors:loadColorSettings(),portfolioHistory,quoteMeta};
 }
 function validateBackup22(data){
  const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -7417,18 +7493,18 @@ function validateBackup22(data){
  return data;
 }
 let undoImport22=null;
-function preserveBeforeImport22(){const data=JSON.stringify(collectBackup22());undoImport22=data;try{sessionStorage.setItem('muharraqi_before_import_v22',data);}catch(e){}}
-function restoreBeforeImport22(){const previous=undoImport22||sessionStorage.getItem('muharraqi_before_import_v22');if(!previous){showInfo(tr22('لا توجد نسخة قبل الاستيراد في هذه الجلسة.','No pre-import backup in this session.'));return;}if(confirm(tr22('استعادة بيانات ما قبل آخر استيراد؟','Restore data before the last import?'))){try{importFromJSONContent(previous);showSuccess(tr22('تم استرجاع البيانات السابقة.','Previous data restored.'));}catch(e){showError(escapeHtml(e.message));}}}
+function preserveBeforeImport22(){const data=JSON.stringify(collectBackup22());undoImport22=data;try{window.portSession.setItem('muharraqi_before_import_v22',data);}catch(e){}}
+function restoreBeforeImport22(){const previous=undoImport22||window.portSession.getItem('muharraqi_before_import_v22');if(!previous){showInfo(tr22('لا توجد نسخة قبل الاستيراد في هذه الجلسة.','No pre-import backup in this session.'));return;}if(confirm(tr22('استعادة بيانات ما قبل آخر استيراد؟','Restore data before the last import?'))){try{importFromJSONContent(previous);showSuccess(tr22('تم استرجاع البيانات السابقة.','Previous data restored.'));}catch(e){showError(escapeHtml(e.message));}}}
 function safeImport22(content,isJson){
  // Validate first. If later UI/storage work throws, restore globals and stored values.
  const snapshot=JSON.stringify(collectBackup22());
- const keys=Object.keys(localStorage).filter(k=>/^(cryptoTrackerUniversal_|muharraqi_|sectionColors$|sectionToggleStates$)/.test(k));
- const saved=Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]));
+ const keys=window.portKeys().filter(k=>/^(cryptoTrackerUniversal_|muharraqi_|sectionColors$|sectionToggleStates$)/.test(k));
+ const saved=Object.fromEntries(keys.map(k=>[k,window.portStore.getItem(k)]));
  try{
    preserveBeforeImport22();
    if(isJson)importFromJSONContent(content);else importFromTXTContent(content);
  }catch(e){
-   try{importFromJSONContent(snapshot);for(const k of Object.keys(localStorage).filter(k=>/^(cryptoTrackerUniversal_|muharraqi_|sectionColors$|sectionToggleStates$)/.test(k)))if(!Object.hasOwn(saved,k))localStorage.removeItem(k);for(const k of keys)localStorage.setItem(k,saved[k]);}catch(restoreError){console.error('Rollback failed',restoreError);}
+   try{importFromJSONContent(snapshot);for(const k of window.portKeys().filter(k=>/^(cryptoTrackerUniversal_|muharraqi_|sectionColors$|sectionToggleStates$)/.test(k)))if(!Object.hasOwn(saved,k))window.portStore.removeItem(k);for(const k of keys)window.portStore.setItem(k,saved[k]);}catch(restoreError){console.error('Rollback failed',restoreError);}
    throw e;
  }
 }
@@ -7506,7 +7582,7 @@ function downloadAllDataAsTxt(silent = false) {
     else priceAlerts.forEach(alert => { content += "ALERT|" + alert.id + "|" + sanitizeTxtField(alert.symbol) + "|" + sanitizeTxtField(alert.type) + "|" + alert.price + "|" + (alert.triggered ? 'true' : 'false') + "|" + sanitizeTxtField(alert.createdAt) + "\n"; });
     content += "\n=== الملف الشخصي ===\n";
     try {
-        const profileSaved = localStorage.getItem(LS_KEY_PROFILE_SETTINGS);
+        const profileSaved = window.portStore.getItem(LS_KEY_PROFILE_SETTINGS);
         if (profileSaved) { const pd = JSON.parse(profileSaved); content += "username=" + sanitizeTxtField(pd.username) + "\n"; content += "walletName=" + sanitizeTxtField(pd.walletName) + "\n"; }
         else content += "(لم يتم تعيين بروفايل)\n";
     } catch (e) { content += "(خطأ في القراءة)\n"; }
@@ -7515,8 +7591,8 @@ function downloadAllDataAsTxt(silent = false) {
     else notifications.forEach(n => { content += "NOTIF|" + n.id + "|" + sanitizeTxtField(n.title) + "|" + sanitizeTxtField(n.message) + "|" + sanitizeTxtField(n.type) + "|" + sanitizeTxtField(n.time) + "|" + (n.read ? 'true' : 'false') + "\n"; });
     content += "\n=== الإعدادات العامة ===\n";
     try {
-        content += "privacyMode=" + (localStorage.getItem('muharraqi_privacy_mode') || '0') + "\n";
-        content += "theme=" + (localStorage.getItem(LS_KEY_THEME) || 'light') + "\n";
+        content += "privacyMode=" + (window.portStore.getItem('muharraqi_privacy_mode') || '0') + "\n";
+        content += "theme=" + (window.portStore.getItem(LS_KEY_THEME) || 'light') + "\n";
         content += "lang=" + currentLang + "\n";
         content += "currency=" + currentCurrency + "\n";
         content += "summaryFilter=" + currentSummaryAssetFilter + "\n";
@@ -7640,18 +7716,18 @@ function importFromJSONContent(content) {
     }
     if (Array.isArray(data.alerts)) { priceAlerts = data.alerts; savePriceAlerts(); }
     if (Array.isArray(data.notifications)) { notifications = data.notifications; saveNotifications(); }
-    if (data.exchangeSettings) { exchangeSettings = Object.assign({ platform: 'binance', country: 'sa', feeProfile: 'standard' }, data.exchangeSettings); try { localStorage.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); } catch (e) {} }
-    if (data.profile) { try { localStorage.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify(data.profile)); } catch (e) {} }
+    if (data.exchangeSettings) { exchangeSettings = Object.assign({ platform: 'binance', country: 'sa', feeProfile: 'standard' }, data.exchangeSettings); try { window.portStore.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); } catch (e) {} }
+    if (data.profile) { try { window.portStore.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify(data.profile)); } catch (e) {} }
     if (data.settings) {
-        if (data.settings.language) { currentLang = data.settings.language; localStorage.setItem(LS_KEY_LANG, currentLang); }
-        if (data.settings.currency) { currentCurrency = data.settings.currency; localStorage.setItem(LS_KEY_CURRENCY, currentCurrency); }
-        if (data.settings.theme) { localStorage.setItem(LS_KEY_THEME, data.settings.theme); applyTheme(data.settings.theme); }
-        if (data.settings.summaryAssetFilter) { currentSummaryAssetFilter = data.settings.summaryAssetFilter; try { localStorage.setItem(LS_KEY_SUMMARY_FILTER, currentSummaryAssetFilter); } catch(e) {} }
+        if (data.settings.language) { currentLang = data.settings.language; window.portStore.setItem(LS_KEY_LANG, currentLang); }
+        if (data.settings.currency) { currentCurrency = data.settings.currency; window.portStore.setItem(LS_KEY_CURRENCY, currentCurrency); }
+        if (data.settings.theme) { window.portStore.setItem(LS_KEY_THEME, data.settings.theme); applyTheme(data.settings.theme); }
+        if (data.settings.summaryAssetFilter) { currentSummaryAssetFilter = data.settings.summaryAssetFilter; try { window.portStore.setItem(LS_KEY_SUMMARY_FILTER, currentSummaryAssetFilter); } catch(e) {} }
         if (data.settings.privacyMode !== undefined) {
             try {
                 const wasActive = document.body.classList.contains('financial-privacy');
                 const shouldBeActive = data.settings.privacyMode === '1';
-                localStorage.setItem('muharraqi_privacy_mode', data.settings.privacyMode);
+                window.portStore.setItem('muharraqi_privacy_mode', data.settings.privacyMode);
                 if (shouldBeActive && !wasActive) toggleFinancialPrivacy();
                 else if (!shouldBeActive && wasActive) toggleFinancialPrivacy();
             } catch (e) {}
@@ -7663,10 +7739,10 @@ function importFromJSONContent(content) {
         if (data.dateModes.entry) entryDateMode = data.dateModes.entry;
         if (data.dateModes.dca) dcaDateMode = data.dateModes.dca;
     }
-    if (data.sectionStates && typeof data.sectionStates === 'object') { try { localStorage.setItem('sectionToggleStates', JSON.stringify(data.sectionStates)); } catch (e) {} }
-    if (data.sectionColors && typeof data.sectionColors === 'object') { try { localStorage.setItem('sectionColors', JSON.stringify(data.sectionColors)); applyColorSettings(); } catch (e) {} }
-    if(Array.isArray(data.portfolioHistory)){portfolioHistory=data.portfolioHistory.map(p=>({time:Number(p.time),value:Number(p.value)}));localStorage.setItem(V22_HISTORY_KEY,JSON.stringify(portfolioHistory));}
-    else{portfolioHistory=[];localStorage.removeItem(V22_HISTORY_KEY);}
+    if (data.sectionStates && typeof data.sectionStates === 'object') { try { window.portStore.setItem('sectionToggleStates', JSON.stringify(data.sectionStates)); } catch (e) {} }
+    if (data.sectionColors && typeof data.sectionColors === 'object') { try { window.portStore.setItem('sectionColors', JSON.stringify(data.sectionColors)); applyColorSettings(); } catch (e) {} }
+    if(Array.isArray(data.portfolioHistory)){portfolioHistory=data.portfolioHistory.map(p=>({time:Number(p.time),value:Number(p.value)}));window.portStore.setItem(V22_HISTORY_KEY,JSON.stringify(portfolioHistory));}
+    else{portfolioHistory=[];window.portStore.removeItem(V22_HISTORY_KEY);}
     migrateOldData();loadSectionStates();applyColorSettings(); finalizeImport();
 }
 function importFromTXTContent(content) {
@@ -7752,7 +7828,7 @@ function importFromTXTContent(content) {
     if (currentCoinSymbol && coinData) importedCoins[currentCoinSymbol] = coinData;
     Object.keys(importedCoins).forEach(sym => { if (!importedCoins[sym].assetType) importedCoins[sym].assetType = detectAssetType(getBaseSymbolFromKey(sym), 'auto'); });
     validateBackup22({coins:{allCoinData:importedCoins,currentMarketPrices:importedPrices,savedEstimatePrices:importedEstimates},cash:{availableCash:importedAvailableCash??0,cashHistory:importedCashHistory,salesCashHistory:importedSalesCashHistory},alerts:importedAlerts,notifications:importedNotifications});
-    allCoinData = importedCoins;activeCoinSymbol=Object.keys(importedCoins)[0]||null;quoteMeta=Object.create(null);portfolioHistory=[];localStorage.removeItem(V22_HISTORY_KEY);
+    allCoinData = importedCoins;activeCoinSymbol=Object.keys(importedCoins)[0]||null;quoteMeta=Object.create(null);portfolioHistory=[];window.portStore.removeItem(V22_HISTORY_KEY);
     currentMarketPrices = {};
     if (Object.keys(importedPrices).length > 0) Object.keys(importedPrices).forEach(sym => { currentMarketPrices[sym] = importedPrices[sym]; });
 for(const [sym,p] of Object.entries(currentMarketPrices))if(positive22(p))quoteMeta[sym]={price:p,time:0,source:"Imported",stale:true};saveQuotes22();
@@ -7766,20 +7842,20 @@ for(const [sym,p] of Object.entries(currentMarketPrices))if(positive22(p))quoteM
     savePriceAlerts();
     notifications = importedNotifications;
     saveNotifications();
-    if (importedProfile) { try { localStorage.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify(importedProfile)); } catch (e) {} }
-    if (importedExchangeSettings) { exchangeSettings = Object.assign({ platform: 'binance', country: 'sa', feeProfile: 'standard' }, importedExchangeSettings); try { localStorage.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); } catch (e) {} }
+    if (importedProfile) { try { window.portStore.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify(importedProfile)); } catch (e) {} }
+    if (importedExchangeSettings) { exchangeSettings = Object.assign({ platform: 'binance', country: 'sa', feeProfile: 'standard' }, importedExchangeSettings); try { window.portStore.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); } catch (e) {} }
     if (importedAvailableCash !== null) availableCash = importedAvailableCash;
-    if (importedTheme) { localStorage.setItem(LS_KEY_THEME, importedTheme); applyTheme(importedTheme); }
-    if (importedLang) { currentLang = importedLang; localStorage.setItem(LS_KEY_LANG, importedLang); }
-    if (importedCurrency) { currentCurrency = importedCurrency; localStorage.setItem(LS_KEY_CURRENCY, importedCurrency); }
-    if (importedSummaryFilter) { currentSummaryAssetFilter = importedSummaryFilter; try { localStorage.setItem(LS_KEY_SUMMARY_FILTER, currentSummaryAssetFilter); } catch(e) {} }
-    if (importedPrivacyMode === '1') { try { localStorage.setItem('muharraqi_privacy_mode', '1'); if (!document.body.classList.contains('financial-privacy')) toggleFinancialPrivacy(); } catch (e) {} }
-    else if (importedPrivacyMode === '0') { try { localStorage.setItem('muharraqi_privacy_mode', '0'); if (document.body.classList.contains('financial-privacy')) toggleFinancialPrivacy(); } catch (e) {} }
+    if (importedTheme) { window.portStore.setItem(LS_KEY_THEME, importedTheme); applyTheme(importedTheme); }
+    if (importedLang) { currentLang = importedLang; window.portStore.setItem(LS_KEY_LANG, importedLang); }
+    if (importedCurrency) { currentCurrency = importedCurrency; window.portStore.setItem(LS_KEY_CURRENCY, importedCurrency); }
+    if (importedSummaryFilter) { currentSummaryAssetFilter = importedSummaryFilter; try { window.portStore.setItem(LS_KEY_SUMMARY_FILTER, currentSummaryAssetFilter); } catch(e) {} }
+    if (importedPrivacyMode === '1') { try { window.portStore.setItem('muharraqi_privacy_mode', '1'); if (!document.body.classList.contains('financial-privacy')) toggleFinancialPrivacy(); } catch (e) {} }
+    else if (importedPrivacyMode === '0') { try { window.portStore.setItem('muharraqi_privacy_mode', '0'); if (document.body.classList.contains('financial-privacy')) toggleFinancialPrivacy(); } catch (e) {} }
     migrateOldData(); finalizeImport();
 }
 function finalizeImport() {
     saveAllDataToLocalStorage();
-    localStorage.setItem(LS_KEY_CASH, availableCash.toString());
+    window.portStore.setItem(LS_KEY_CASH, availableCash.toString());
     applyLanguage(); syncThemeButtons22(); const langSel=document.getElementById("langSelector"),curSel=document.getElementById("currencySelector");if(langSel)langSel.value=currentLang;if(curSel)curSel.value=currentCurrency; document.querySelectorAll(".asset-filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===currentSummaryAssetFilter));
     updateCashDisplay();
     updateCashHistoryDisplay();
@@ -8394,7 +8470,7 @@ function handleFloatingRefreshClick() {
     if (!floatingBtn) return;
     showConfirm(currentLang === 'en' ? '🔄 Reload the page?\n\nAny unsaved changes will be lost.' : '🔄 هل تريد إعادة تحميل الصفحة؟\n\nأي تغييرات غير محفوظة ستُفقد.', () => {
         floatingBtn.classList.add('loading');
-        setTimeout(() => { location.reload(); }, 300);
+        setTimeout(() => { window.cmReload(); }, 300);
     });
 }
 
@@ -8537,7 +8613,7 @@ function updateProfileStats() {
 }
 function loadProfileSettings() {
     try {
-        const saved = localStorage.getItem(LS_KEY_PROFILE_SETTINGS);
+        const saved = window.portStore.getItem(LS_KEY_PROFILE_SETTINGS);
         const usernameInput = document.getElementById('profileUsernameInput');
         const walletNameInput = document.getElementById('profileWalletNameInput');
         if (saved) {
@@ -8567,7 +8643,7 @@ function saveProfileSettings() {
     const walletNameInput = document.getElementById('profileWalletNameInput');
     const username = (usernameInput?.value || '').trim() || (currentLang === 'en' ? 'User Muharraqi' : 'مستخدم Muharraqi');
     const walletName = (walletNameInput?.value || '').trim() || (currentLang === 'en' ? 'Local personal account' : 'حساب شخصي محفوظ محلياً');
-    try { localStorage.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify({ username, walletName })); applyProfileSettings({ username, walletName }); showSuccess(currentLang === 'en' ? '✅ Profile saved' : '✅ تم حفظ الملف الشخصي'); } catch (e) { showError(currentLang === 'en' ? '❌ Failed' : '❌ فشل الحفظ'); }
+    try { window.portStore.setItem(LS_KEY_PROFILE_SETTINGS, JSON.stringify({ username, walletName })); applyProfileSettings({ username, walletName }); showSuccess(currentLang === 'en' ? '✅ Profile saved' : '✅ تم حفظ الملف الشخصي'); } catch (e) { showError(currentLang === 'en' ? '❌ Failed' : '❌ فشل الحفظ'); }
 }
 let selectedBugType = 'bug';
 function openBugReportModal() { document.getElementById('bugReportPopup').classList.add('active'); }
@@ -8605,8 +8681,8 @@ function renderNotifications() {
 function markNotifRead(id) { const notif = notifications.find(n => n.id === id); if (notif) { notif.read = true; saveNotifications(); updateNotifBadge(); renderNotifications(); } }
 function markAllNotifRead() { notifications.forEach(n => n.read = true); saveNotifications(); updateNotifBadge(); renderNotifications(); showSuccess(currentLang === 'en' ? '✅ Marked all' : '✅ تم تحديد الكل'); }
 function clearAllNotif() { if (confirm(currentLang === 'en' ? 'Clear all?' : 'مسح الكل؟')) { notifications = []; saveNotifications(); updateNotifBadge(); renderNotifications(); } }
-function saveNotifications() { try { localStorage.setItem('muharraqi_notifications', JSON.stringify(notifications)); } catch (e) {} }
-function loadNotifications() { try { const saved = localStorage.getItem('muharraqi_notifications'); if (saved) notifications = JSON.parse(saved); updateNotifBadge(); } catch (e) {} }
+function saveNotifications() { try { window.portStore.setItem('muharraqi_notifications', JSON.stringify(notifications)); } catch (e) {} }
+function loadNotifications() { try { const saved = window.portStore.getItem('muharraqi_notifications'); if (saved) notifications = JSON.parse(saved); updateNotifBadge(); } catch (e) {} }
 function switchNotifTab(tab, el) { currentNotifTab = tab; document.querySelectorAll('.notif-tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); renderNotifications(); }
 let priceAlerts = [];
 function openPriceAlertsModal() { updateAlertSymbolSelector(); renderAlertsList(); document.getElementById('priceAlertsPopup').classList.add('active'); }
@@ -8649,8 +8725,8 @@ function renderAlertsList() {
 }
 function resetPriceAlert(id) { const alert = priceAlerts.find(a => a.id === id); if (alert) { alert.triggered = false; savePriceAlerts(); renderAlertsList(); showSuccess(currentLang === 'en' ? '✅ Alert reactivated' : '✅ تم إعادة تفعيل التنبيه'); } }
 function deletePriceAlert(id) { priceAlerts = priceAlerts.filter(a => a.id !== id); savePriceAlerts(); renderAlertsList(); }
-function savePriceAlerts() { try { localStorage.setItem('muharraqi_price_alerts', JSON.stringify(priceAlerts)); } catch (e) {} }
-function loadPriceAlerts() { try { const saved = localStorage.getItem('muharraqi_price_alerts'); if (saved) priceAlerts = JSON.parse(saved); } catch (e) {} }
+function savePriceAlerts() { try { window.portStore.setItem('muharraqi_price_alerts', JSON.stringify(priceAlerts)); } catch (e) {} }
+function loadPriceAlerts() { try { const saved = window.portStore.getItem('muharraqi_price_alerts'); if (saved) priceAlerts = JSON.parse(saved); } catch (e) {} }
 function checkPriceAlerts() {
     priceAlerts.forEach(alert => {
         if (alert.triggered) return;
@@ -8669,10 +8745,10 @@ const FEE_PROFILES = { standard: { maker: 0.10, taker: 0.10 }, vip1: { maker: 0.
 function openExchangeSettingsModal() { loadExchangeSettings(); document.getElementById('exchangeSettingsPopup').classList.add('active'); updateFeeDisplay(); }
 function closeExchangeSettingsModal() { document.getElementById('exchangeSettingsPopup').classList.remove('active'); }
 function selectExchange(platform, el) { document.querySelectorAll('.exchange-option').forEach(opt => opt.classList.remove('selected')); el.classList.add('selected'); exchangeSettings.platform = platform; saveExchangeSettings(); }
-function saveExchangeSettings() { exchangeSettings.country = document.getElementById('exchangeCountry')?.value || 'sa'; exchangeSettings.feeProfile = document.getElementById('feeProfile')?.value || 'standard'; exchangeSettings.feesEnabled=document.getElementById('feesEnabled22')?.checked!==false; for(const key of ['buyFee','sellFee','stockBuyFee','stockSellFee']){const el=document.getElementById(key+'22');if(el){exchangeSettings[key]=el.value===''?'':Math.min(100,Math.max(0,Number(el.value)||0));}} try { localStorage.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); updateFeeDisplay(); } catch (e) {} }
+function saveExchangeSettings() { exchangeSettings.country = document.getElementById('exchangeCountry')?.value || 'sa'; exchangeSettings.feeProfile = document.getElementById('feeProfile')?.value || 'standard'; exchangeSettings.feesEnabled=document.getElementById('feesEnabled22')?.checked!==false; for(const key of ['buyFee','sellFee','stockBuyFee','stockSellFee']){const el=document.getElementById(key+'22');if(el){exchangeSettings[key]=el.value===''?'':Math.min(100,Math.max(0,Number(el.value)||0));}} try { window.portStore.setItem('muharraqi_pro_settings', JSON.stringify(exchangeSettings)); updateFeeDisplay(); } catch (e) {} }
 function loadExchangeSettings() {
     try {
-        const saved = localStorage.getItem('muharraqi_pro_settings');
+        const saved = window.portStore.getItem('muharraqi_pro_settings');
         if (saved) {
             exchangeSettings = JSON.parse(saved);
             const countrySelect = document.getElementById('exchangeCountry');
@@ -8699,13 +8775,13 @@ function toggleFinancialPrivacy() {
     toggle.classList.toggle('active', isActive);
     icon.textContent = isActive ? '🔒' : '👁️';
     label.textContent = isActive ? (currentLang === 'en' ? 'Show Money' : 'إظهار الأموال') : (currentLang === 'en' ? 'Hide Money' : 'إخفاء الأموال');
-    try { localStorage.setItem('muharraqi_privacy_mode', isActive ? '1' : '0'); } catch (e) {}
+    try { window.portStore.setItem('muharraqi_privacy_mode', isActive ? '1' : '0'); } catch (e) {}
 }
-function loadPrivacyMode() { try { const saved = localStorage.getItem('muharraqi_privacy_mode'); if (saved === '1') toggleFinancialPrivacy(); } catch (e) {} }
+function loadPrivacyMode() { try { const saved = window.portStore.getItem('muharraqi_privacy_mode'); if (saved === '1') toggleFinancialPrivacy(); } catch (e) {} }
 let donutChart = null, trendChart = null, trendRange = 'ALL';
 let portfolioHistory = [];
 function initAdvancedCharts(){if(!historyReady){loadPortfolioHistory();historyReady=true;}updateAdvancedCharts();}
-function loadPortfolioHistory(){try{const rows=JSON.parse(localStorage.getItem(V22_HISTORY_KEY)||'[]');portfolioHistory=Array.isArray(rows)?rows.filter(p=>Number.isFinite(p?.time)&&Number.isFinite(p?.value)&&p.value>=0).sort((a,b)=>a.time-b.time):[];}catch(e){portfolioHistory=[];}}
+function loadPortfolioHistory(){try{const rows=JSON.parse(window.portStore.getItem(V22_HISTORY_KEY)||'[]');portfolioHistory=Array.isArray(rows)?rows.filter(p=>Number.isFinite(p?.time)&&Number.isFinite(p?.value)&&p.value>=0).sort((a,b)=>a.time-b.time):[];}catch(e){portfolioHistory=[];}}
 function compactHistory22(rows,now=Date.now()){
     const bins=new Map();
     for(const p of rows){if(!Number.isFinite(p?.time)||!Number.isFinite(p?.value))continue;
@@ -8724,7 +8800,7 @@ function savePortfolioHistory(){
     if(!last&&value===0)return;
     portfolioHistory.push({time:now,value});
     portfolioHistory=compactHistory22(portfolioHistory,now);
-    try{localStorage.setItem(V22_HISTORY_KEY,JSON.stringify(portfolioHistory));}catch(e){console.warn('Portfolio history storage full');}
+    try{window.portStore.setItem(V22_HISTORY_KEY,JSON.stringify(portfolioHistory));}catch(e){console.warn('Portfolio history storage full');}
 }
 let chartRenderQueued22=false,chartState22='';
 function updateAdvancedCharts(force=false){
@@ -8796,21 +8872,21 @@ const sectionConfigs = [
  {id:'section-riskCalculator',name:'حاسبة المخاطر',nameEn:'Risk Calculator'}
 ];
 const themeMedia22=window.matchMedia('(prefers-color-scheme: dark)');
-function themeMode22(){const t=localStorage.getItem(LS_KEY_THEME);return ['dark','light','auto'].includes(t)?t:'auto';}
+function themeMode22(){const t=window.portStore.getItem(LS_KEY_THEME);return ['dark','light','auto'].includes(t)?t:'auto';}
 function themeDark22(){return document.body.classList.contains('dark-mode');}
-function loadColorSettings(){try{const old=JSON.parse(localStorage.getItem('sectionColors')||'{}');if(old&&old.light&&old.dark)return old;const light={};for(const c of sectionConfigs){const v=old?.[c.id];if(/^#[0-9a-f]{6}$/i.test(v||'')&&v.toLowerCase()!=='#ffffff')light[c.id]=v;}return {light,dark:{}};}catch(e){return {light:{},dark:{}};}}
-function saveColorSettings(colors){try{localStorage.setItem('sectionColors',JSON.stringify(colors));}catch(e){}}
+function loadColorSettings(){try{const old=JSON.parse(window.portStore.getItem('sectionColors')||'{}');if(old&&old.light&&old.dark)return old;const light={};for(const c of sectionConfigs){const v=old?.[c.id];if(/^#[0-9a-f]{6}$/i.test(v||'')&&v.toLowerCase()!=='#ffffff')light[c.id]=v;}return {light,dark:{}};}catch(e){return {light:{},dark:{}};}}
+function saveColorSettings(colors){try{window.portStore.setItem('sectionColors',JSON.stringify(colors));}catch(e){}}
 function safeThemeColor22(v,dark){if(!/^#[0-9a-f]{6}$/i.test(v||''))return '';const n=parseInt(v.slice(1),16),rgb=[n>>16,(n>>8)&255,n&255];const l=rgb.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});const lum=.2126*l[0]+.7152*l[1]+.0722*l[2];if(dark&&lum>.20 || !dark&&lum<.32)return '';return v;}
 function applyColorSettings(){const dark=themeDark22(),colors=loadColorSettings()[dark?'dark':'light']||{};sectionConfigs.forEach(c=>{const el=document.getElementById(c.id);if(el)el.style.backgroundColor=safeThemeColor22(colors[c.id],dark)||'';});}
-function openColorSettings(){const popup=document.getElementById('colorSettingsPopup'),grid=document.getElementById('colorSettingsGrid'),dark=themeDark22(),colors=loadColorSettings()[dark?'dark':'light']||{};grid.innerHTML='';for(const c of sectionConfigs){const div=document.createElement('div');div.className='color-setting-item';const label=document.createElement('label');label.textContent=currentLang==='en'?c.nameEn:c.name;const input=document.createElement('input');input.type='color';input.id='color_'+c.id;input.value=safeThemeColor22(colors[c.id],dark)||(dark?'#1e1e1e':'#ffffff');input.onchange=()=>updateSectionColor(c.id,input.value);const btn=document.createElement('button');btn.className='reset-color-btn';btn.textContent='↺';btn.onclick=()=>resetSectionColor(c.id);div.append(label,input,btn);grid.appendChild(div);}syncThemeButtons22();document.getElementById('finnhubKey22').value=FINNHUB_API_KEY;document.getElementById('twelveKey22').value=TWELVE_DATA_API_KEY;document.getElementById('apiProxy22').checked=sessionStorage.getItem('muharraqi_api_proxy_restored')!=='0';popup.classList.add('active');}
-function saveApiKeys22(){FINNHUB_API_KEY=document.getElementById('finnhubKey22').value.trim()||ORIGINAL_FINNHUB_API_KEY;TWELVE_DATA_API_KEY=document.getElementById('twelveKey22').value.trim()||ORIGINAL_TWELVE_DATA_API_KEY;sessionStorage.setItem('muharraqi_finnhub_key',FINNHUB_API_KEY);sessionStorage.setItem('muharraqi_twelve_key',TWELVE_DATA_API_KEY);sessionStorage.setItem('muharraqi_api_proxy_restored',document.getElementById('apiProxy22').checked?'1':'0');showSuccess(tr22('تم حفظ المفاتيح للجلسة','Keys saved for this session'));}
+function openColorSettings(){const popup=document.getElementById('colorSettingsPopup'),grid=document.getElementById('colorSettingsGrid'),dark=themeDark22(),colors=loadColorSettings()[dark?'dark':'light']||{};grid.innerHTML='';for(const c of sectionConfigs){const div=document.createElement('div');div.className='color-setting-item';const label=document.createElement('label');label.textContent=currentLang==='en'?c.nameEn:c.name;const input=document.createElement('input');input.type='color';input.id='color_'+c.id;input.value=safeThemeColor22(colors[c.id],dark)||(dark?'#1e1e1e':'#ffffff');input.onchange=()=>updateSectionColor(c.id,input.value);const btn=document.createElement('button');btn.className='reset-color-btn';btn.textContent='↺';btn.onclick=()=>resetSectionColor(c.id);div.append(label,input,btn);grid.appendChild(div);}syncThemeButtons22();document.getElementById('finnhubKey22').value=FINNHUB_API_KEY;document.getElementById('twelveKey22').value=TWELVE_DATA_API_KEY;document.getElementById('apiProxy22').checked=window.portSession.getItem('muharraqi_api_proxy_restored')!=='0';popup.classList.add('active');}
+function saveApiKeys22(){FINNHUB_API_KEY=document.getElementById('finnhubKey22').value.trim()||ORIGINAL_FINNHUB_API_KEY;TWELVE_DATA_API_KEY=document.getElementById('twelveKey22').value.trim()||ORIGINAL_TWELVE_DATA_API_KEY;window.portSession.setItem('muharraqi_finnhub_key',FINNHUB_API_KEY);window.portSession.setItem('muharraqi_twelve_key',TWELVE_DATA_API_KEY);window.portSession.setItem('muharraqi_api_proxy_restored',document.getElementById('apiProxy22').checked?'1':'0');showSuccess(tr22('تم حفظ المفاتيح للجلسة','Keys saved for this session'));}
 function closeColorSettings(){document.getElementById('colorSettingsPopup').classList.remove('active');}
 function updateSectionColor(id,color){if(!sectionConfigs.some(c=>c.id===id))return;const dark=themeDark22(),mode=dark?'dark':'light',colors=loadColorSettings();if(!safeThemeColor22(color,dark)){showError(tr22('اختر لوناً متوافقاً مع تباين الثيم الحالي.','Choose a color with readable contrast.'));openColorSettings();return;}colors[mode][id]=color;saveColorSettings(colors);applyColorSettings();}
 function resetSectionColor(id){const colors=loadColorSettings();delete colors[themeDark22()?'dark':'light'][id];saveColorSettings(colors);applyColorSettings();openColorSettings();}
 function resetAllColors(){if(confirm(tr22('إعادة تعيين ألوان الثيم الحالي؟','Reset colors for this theme?'))){const c=loadColorSettings();c[themeDark22()?'dark':'light']={};saveColorSettings(c);applyColorSettings();openColorSettings();}}
 function syncThemeButtons22(){const mode=themeMode22(),dark=themeDark22();const top=document.getElementById('topThemeBtn');if(top){top.textContent=mode==='auto'?'🌓':dark?'☀️':'🌙';top.title=tr22('تبديل الثيم: ','Theme: ')+mode;}const sel=document.getElementById('themeMode22');if(sel)sel.value=mode;const btn=document.getElementById('settingsThemeBtn');if(btn)btn.textContent=dark?tr22('☀️ نهاري','☀️ Light'):tr22('🌙 ليلي','🌙 Dark');}
 function applyTheme(theme){theme=['dark','light','auto'].includes(theme)?theme:'auto';document.body.classList.toggle('dark-mode',theme==='dark'||(theme==='auto'&&themeMedia22.matches));document.documentElement.style.colorScheme=themeDark22()?'dark':'light';applyColorSettings();syncThemeButtons22();if(historyReady&&typeof Chart!=='undefined')updateAdvancedCharts(true);}
-function setTheme22(theme){localStorage.setItem(LS_KEY_THEME,theme);applyTheme(theme);if(document.getElementById('colorSettingsPopup')?.classList.contains('active'))openColorSettings();}
+function setTheme22(theme){window.portStore.setItem(LS_KEY_THEME,theme);applyTheme(theme);if(document.getElementById('colorSettingsPopup')?.classList.contains('active'))openColorSettings();}
 function toggleThemeFromSettings(){setTheme22(themeDark22()?'light':'dark');}
 function toggleThemeFromTop(){const mode=themeMode22();setTheme22(mode==='light'?'dark':mode==='dark'?'auto':'light');}
 function loadThemePreference(){applyTheme(themeMode22());}
@@ -8856,19 +8932,19 @@ function resetAllData() {
         </div>
     `;
     showPopup(currentLang === 'en' ? '🔄 Reset Default' : '🔄 ضبط افتراضي', warningMessage, currentLang === 'en' ? '🗑️ Delete All' : '🗑️ امسح الكل', currentLang === 'en' ? '❌ Cancel' : '❌ إلغاء', () => {
-        localStorage.removeItem('cryptoTrackerUniversal_v41_data');
-        localStorage.removeItem('cryptoTrackerUniversal_v41_cash');
-        localStorage.removeItem('cryptoTrackerUniversal_v41_cash_history');
-        localStorage.removeItem('cryptoTrackerUniversal_v41_sales_cash_history');
-        localStorage.removeItem('cryptoTrackerUniversal_v41_expanded_coins');
-        localStorage.removeItem('sectionToggleStates');
-        localStorage.removeItem('sectionColors');
-        localStorage.removeItem('cryptoTrackerUniversal_v41_estimate_prices');
-        localStorage.removeItem('muharraqi_pro_settings');
-        localStorage.removeItem('muharraqi_price_alerts');
-        localStorage.removeItem('muharraqi_notifications');
-        localStorage.removeItem('muharraqi_portfolio_history'); localStorage.removeItem(V22_QUOTES_KEY); sessionStorage.removeItem('muharraqi_before_import_v22');
-        location.reload();
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_data');
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_cash');
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_cash_history');
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_sales_cash_history');
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_expanded_coins');
+        window.portStore.removeItem('sectionToggleStates');
+        window.portStore.removeItem('sectionColors');
+        window.portStore.removeItem('cryptoTrackerUniversal_v41_estimate_prices');
+        window.portStore.removeItem('muharraqi_pro_settings');
+        window.portStore.removeItem('muharraqi_price_alerts');
+        window.portStore.removeItem('muharraqi_notifications');
+        window.portStore.removeItem('muharraqi_portfolio_history'); window.portStore.removeItem(V22_QUOTES_KEY); window.portSession.removeItem('muharraqi_before_import_v22');
+        window.cmReload();
     }, null);
 }
 function toggleSection(sectionName) {
@@ -8880,12 +8956,12 @@ function toggleSection(sectionName) {
     const btn = content.closest('.section-header')?.querySelector('.toggle-btn') || content.closest('.card-hover')?.querySelector('.toggle-btn');
     if (content.classList.contains('collapsed')) { content.classList.remove('collapsed'); if (btn) btn.textContent = currentLang === 'en' ? 'Collapse' : 'طي'; }
     else { content.classList.add('collapsed'); if (btn) btn.textContent = currentLang === 'en' ? 'Show' : 'عرض'; }
-    const sectionStates = JSON.parse(localStorage.getItem('sectionToggleStates') || '{}');
+    const sectionStates = JSON.parse(window.portStore.getItem('sectionToggleStates') || '{}');
     sectionStates[sectionName] = content.classList.contains('collapsed');
-    localStorage.setItem('sectionToggleStates', JSON.stringify(sectionStates));
+    window.portStore.setItem('sectionToggleStates', JSON.stringify(sectionStates));
 }
 function loadSectionStates() {
-    const sectionStates = JSON.parse(localStorage.getItem('sectionToggleStates') || '{}');
+    const sectionStates = JSON.parse(window.portStore.getItem('sectionToggleStates') || '{}');
     const sectionMap = { 'cash': 'cashSectionContent', 'coinActive': 'coinActiveSectionContent', 'entryDetails': 'entryDetailsSectionContent', 'currentStatus': 'currentStatusSectionContent', 'summary': 'summarySectionContent', 'salesCashHistory': 'salesCashHistorySectionContent', 'marketInsights': 'marketInsightsSectionContent', 'advancedCharts': 'advancedChartsSectionContent' };
     Object.keys(sectionMap).forEach(key => {
         if (sectionStates[key] === true) {
@@ -8922,9 +8998,9 @@ function scrollToSection(sectionId) {
             const btn = content.closest('.section-header')?.querySelector('.toggle-btn') || content.closest('.card-hover')?.querySelector('.toggle-btn');
             content.classList.remove('collapsed');
             if (btn) btn.textContent = currentLang === 'en' ? 'Collapse' : 'طي';
-            const sectionStates = JSON.parse(localStorage.getItem('sectionToggleStates') || '{}');
+            const sectionStates = JSON.parse(window.portStore.getItem('sectionToggleStates') || '{}');
             const sectionKey = Object.keys(contentMap).find(k => contentMap[k] === contentId);
-            if (sectionKey) { delete sectionStates[sectionKey.replace('section-', '')]; localStorage.setItem('sectionToggleStates', JSON.stringify(sectionStates)); }
+            if (sectionKey) { delete sectionStates[sectionKey.replace('section-', '')]; window.portStore.setItem('sectionToggleStates', JSON.stringify(sectionStates)); }
         }
     }
     setTimeout(() => {
@@ -9295,7 +9371,7 @@ function hideGlobalLoader() {
     loader.classList.add('hidden');
     setTimeout(() => { if (loader && loader.parentElement) loader.remove(); }, 600);
 }
-document.addEventListener('DOMContentLoaded', function() {
+window.portStart=function() {
     document.querySelectorAll('.asset-filter-btn').forEach(btn => { btn.classList.toggle('active', btn.dataset.filter === currentSummaryAssetFilter); });
     loadThemePreference();
     loadAllDataFromLocalStorage();
@@ -9408,11 +9484,229 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     setTimeout(() => {
-        if(localStorage.getItem('muharraqi_welcome_v22')==='1')return;localStorage.setItem('muharraqi_welcome_v22','1');
+        if(window.portStore.getItem('muharraqi_welcome_v22')==='1')return;window.portStore.setItem('muharraqi_welcome_v22','1');
         addNotification(currentLang === 'en' ? 'Welcome!' : 'مرحباً بك!', currentLang === 'en' ? 'Pro Edition 2.2.0 is ready with Stocks + Bahrain 🇧🇭📈' : 'نسخة Pro 2.2.0 جاهزة مع دعم الأسهم والبحرين 🇧🇭📈', 'success');
     }, 2000);
-});
+};
+
+window.portRender=()=>{
+ const previous=activeCoinSymbol;
+ availableCash=0;cashHistory={deposits:[],withdrawals:[]};salesCashHistory={deposits:[],withdrawals:[]};
+ const prices={...currentMarketPrices};
+ loadAllDataFromLocalStorage();loadCashFromStorage();loadSavedEstimatePrices();loadProfileSettings();loadExchangeSettings();loadPriceAlerts();
+ for(const k of Object.keys(allCoinData))if(prices[k])currentMarketPrices[k]=prices[k];
+ currentSummaryAssetFilter=window.portStore.getItem(LS_KEY_SUMMARY_FILTER)||'all';
+ document.querySelectorAll('.asset-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===currentSummaryAssetFilter));
+ if(allCoinData[previous])activeCoinSymbol=previous;
+ updateCoinSelector();if(activeCoinSymbol&&allCoinData[activeCoinSymbol])displayCoinData(activeCoinSymbol);else clearUIFields();
+ updateSummaryTable();updateCashDisplay();updateCashHistoryDisplay();updateSalesCashHistoryDisplay();updatePortfolioChart();
+};
 </script>
 
-</body>
-</html>
+<script type="module">const site='trades';
+
+let LANG=localStorage.getItem('cm_lang')||'ar';const el=id=>document.getElementById('cm'+id),tr=(a,b)=>LANG==='ar'?a:b;
+const local=s=>{let parts=s.split(' · ');return parts.length===2?tr(...parts):s};
+let current='';
+const msg=s=>el('Msg').textContent=local(s),status=s=>{current=s;el('Status').textContent=local(s)};
+function translate(){
+ document.documentElement.dir=tr('rtl','ltr');document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-cm]').forEach(n=>n.textContent=tr(...n.dataset.cm.split('|')));
+ status(current)
+}
+translate();
+el('Lang').onclick=()=>{LANG=tr('en','ar');localStorage.setItem('cm_lang',LANG);translate()};
+new MutationObserver(()=>{if(document.documentElement.lang!==LANG){LANG=document.documentElement.lang==='en'?'en':'ar';translate()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+el('Form').onsubmit=e=>e.preventDefault();
+el('Reload').onclick=()=>location.reload();
+const base='https://www.gstatic.com/firebasejs/13.5.1/';
+try{
+const [A,B,F]=await Promise.all(['app','auth','firestore'].map(x=>import(base+'firebase-'+x+'.js')));
+const app=A.initializeApp({apiKey:"AIzaSyC2zM7E-xi887s_fJ-POVTOrwx6OsSIuw0",authDomain:"capital-manager-f2a6b.firebaseapp.com",projectId:"capital-manager-f2a6b",storageBucket:"capital-manager-f2a6b.firebasestorage.app",messagingSenderId:"268970134742",appId:"1:268970134742:web:6dd11aa55bc0fc7563cd77"},"portfolioReader");
+const auth=B.initializeAuth(app,{persistence:B.browserLocalPersistence}),db=F.getFirestore(app);
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+const email=()=>el('Mail').value.trim(), pw=()=>el('Pass').value;
+const act=fn=>async e=>{e.preventDefault();try{await fn()}catch(err){msg(err.code+' — تحقق من البريد وكلمة المرور وإعدادات Firebase')}};
+let deleting=false,removed=false,signup=false;
+function mode(){
+ el('Enter').dataset.cm=el('Title').dataset.cm=signup?'إنشاء حساب جديد|Create account':'تسجيل الدخول|Sign in';
+ el('Join').dataset.cm=signup?'لدي حساب بالفعل|Back to sign in':'إنشاء حساب جديد|Create an account';
+ el('Pass').autocomplete=signup?'new-password':'current-password';el('Forgot').hidden=signup;msg('');translate()
+}
+el('Join').onclick=()=>{signup=!signup;mode()};
+el('Form').onsubmit=act(async()=>{
+ if(!signup)return B.signInWithEmailAndPassword(auth,email(),pw());
+ const c=await B.createUserWithEmailAndPassword(auth,email(),pw());
+ await B.sendEmailVerification(c.user);msg('أرسلنا رابط التحقق. افتحه ثم اضغط تحديث · Verify email then reload')
+});
+const panel=el('Panel'), err=s=>el('Err').textContent=s;
+function danger(x){el('Menu').hidden=x;el('Danger').hidden=!x;el('Secret').value='';err('');if(x)el('Secret').focus()}
+el('Account').onclick=()=>{danger(false);panel.showModal()};
+el('Close').onclick=()=>panel.close();
+panel.onclose=()=>danger(false);
+panel.oncancel=e=>{if(deleting)e.preventDefault()};
+el('Cancel').onclick=()=>danger(false);
+el('Erase').onclick=()=>danger(true);
+el('Forgot').onclick=act(async()=>{await B.sendPasswordResetEmail(auth,email());msg('راجع بريدك · Check your email')});
+el('Verify').onclick=act(async()=>{await B.sendEmailVerification(auth.currentUser);msg('راجع بريدك ثم اضغط تحديث · Verify then reload')});
+el('Password').onclick=async()=>{try{await B.sendPasswordResetEmail(auth,auth.currentUser.email);alert(tr('راجع بريدك','Check your email'))}catch(e){alert(e.code)}};
+let uid,ref,rev=0,ready=false,dirty=false,busy=false,blocked=false,timer,waiting=null,last=null,stops=[],down=false;
+const cacheKeys=['muharraqi_quotes_v22','muharraqi_portfolio_history','muharraqi_notifications'];
+const localPrefs=['cryptoTrackerUniversal_v41_expanded_coins','sectionToggleStates','sectionColors','muharraqi_lang_v1','muharraqi_currency_v1','muharraqi_privacy_mode','cryptoTrackerUniversal_v41_theme','muharraqi_welcome_v22'];
+const keys={capital:[],trades:['cryptoTrackerUniversal_v41_data','cryptoTrackerUniversal_v41_cash','cryptoTrackerUniversal_v41_cash_history','cryptoTrackerUniversal_v41_sales_cash_history','cryptoTrackerUniversal_v41_estimate_prices','muharraqi_summary_filter_v1','muharraqi_profile_settings','muharraqi_pro_settings','muharraqi_price_alerts'],summary:['muharraqi_portfolio_table_v1','muharraqi_summary_settings_v1']};
+const names={capital:'إدارة رأس المال',trades:'الصفقات',summary:'ملخص المحفظة'};
+const own=keys[site],mem=Object.create(null),source=Object.create(null);
+const pending=()=>dirty||busy||!!window.cmPending?.();
+const syncText=()=>status(down?'تعذرت القراءة · Read failed':blocked?'تعارض، صدّر نسخة · Conflict, export':waiting?'تحديث متاح · Update ready':!navigator.onLine?'دون اتصال · Offline':pending()?'جارٍ الحفظ · Saving':'✓ متزامن · Synced');
+const path=k=>F.doc(db,'users',uid,k,'main');
+const pick=(o,ks)=>Object.fromEntries(ks.filter(k=>typeof o[k]==='string').map(k=>[k,o[k]]));
+const payload=()=>site==='capital'?window.capData():JSON.stringify(pick(mem,own));
+function changed(){if(!ready||deleting)return;dirty=true;syncText();clearTimeout(timer);timer=setTimeout(flush,350)}
+window.cmPush=()=>{changed();return true};
+window.portKeys=()=>Object.keys(mem);
+window.portStore={
+ getItem(k){return (site==='summary'&&keys.trades.includes(k)?source:mem)[k]??null},
+ setItem(k,v){if(site==='summary'&&keys.trades.includes(k))return;v=String(v);if(mem[k]===v)return;mem[k]=v;if(cacheKeys.includes(k))try{window.portSession.setItem(k,v)}catch{}if(localPrefs.includes(k))localStorage.setItem("prefs/"+uid+"/"+k,v);if(own.includes(k))changed()},
+ removeItem(k){if(k in mem){delete mem[k];if(cacheKeys.includes(k))window.portSession.removeItem(k);if(localPrefs.includes(k))localStorage.removeItem("prefs/"+uid+"/"+k);if(own.includes(k))changed()}}
+};
+function checkSize(data){if(new TextEncoder().encode(data).length>1030000)throw Error('حجم البيانات يتجاوز حد المستند')}
+async function flush(){
+ if(!dirty||busy||!ready||blocked||deleting)return;
+ const data=payload();
+ dirty=false;
+ if(data===last){syncText();return}
+ busy=true;syncText();
+ try{
+  checkSize(data);
+  await F.runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   if((snap.data()?.rev??0)!==rev)throw Error('conflict');
+   tx.set(ref,{rev:rev+1,payload:data})
+  });
+  rev++;el('Move').hidden=true;last=data;busy=false;
+  if(waiting?.rev<=rev)waiting=null;
+  syncText();if(dirty)flush();else receive()
+ }catch(ex){busy=false;dirty=true;blocked=ex.message==='conflict';if(blocked)syncText();else status(tr('لم يُحفظ ','Unsaved ')+(ex.code||ex.message))}
+}
+function apply(raw){
+ ready=false;
+ if(site==='capital')window.capRender(raw);
+ else{
+  const values=pick(JSON.parse(raw||'{}'),own);
+  for(const k of own)delete mem[k];Object.assign(mem,values);
+  window.portRender?.()
+ }
+ last=payload();ready=true
+}
+function editing(){return document.activeElement?.matches('input,textarea,select,[contenteditable]')||panel.open||!!document.querySelector('.popup-overlay.active,.modal.show,.profile-modal-overlay.active')}
+function receive(){
+ if(!waiting||!ready||deleting||blocked)return;
+ if(waiting.rev<=rev){waiting=null;return}
+ if(pending()||editing()){syncText();return}
+ const d=waiting;waiting=null;apply(d.payload);rev=d.rev;syncText()
+}
+document.addEventListener('focusout',()=>setTimeout(receive,100));setInterval(receive,1200);
+function watch(k){
+ stops.push(F.onSnapshot(path(k),{includeMetadataChanges:true},s=>{
+  if(!ready||deleting||s.metadata.hasPendingWrites||s.metadata.fromCache)return;
+  const d=s.data();
+  try{
+   if(k===site){
+    if(!d&&rev){ready=false;blocked=true;dirty=false;window.cmDiscard?.();document.documentElement.classList.add('locked');location.reload();return}
+    if(d&&d.rev>rev){waiting=d;receive()}
+   }else window.portSource(k,d?.payload??null,source);
+  }catch(e){console.error(e);down=true;syncText()}
+ },e=>{down=true;if(k!==site)window.portSource(k,null,source);syncText()}))
+}
+el('Retry').onclick=()=>{
+ panel.close();
+ if(blocked||down){if(!pending()||confirm('ستفقد التعديلات غير المحفوظة. هل صدّرت نسخة وتريد تحميل السحابة؟')){dirty=false;window.cmDiscard?.();location.reload()}return}
+ receive();flush();syncText()
+};
+window.addEventListener('online',()=>{flush();syncText()});window.addEventListener('offline',syncText);
+window.addEventListener('beforeunload',e=>{if(pending()||deleting){e.preventDefault();e.returnValue=''}});
+window.cmReload=async()=>{await flush();if(!pending())location.reload();else syncText()};
+window.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+el('Out').onclick=el('Exit').onclick=async()=>{await flush();if(pending())return alert(tr('أكمل المزامنة أولًا','Sync first'));await B.signOut(auth)};
+el('Move').onclick=async()=>{
+ if(rev||pending()||waiting||!ready)return err('يتطلب النقل مساحة سحابية فارغة ومزامنة مكتملة');
+ const data=site==='capital'?localStorage.getItem('cm_stable_data_v1'):JSON.stringify(Object.fromEntries(own.map(k=>[k,localStorage.getItem(k)]).filter(([k,v])=>v!==null)));
+ try{
+  const obj=JSON.parse(data);
+  if(!obj||(site==='capital'?!obj.years:site==='trades'?!JSON.parse(obj[own[0]]||'null')?.coins&&!obj[own[1]]:!Array.isArray(JSON.parse(obj[own[0]]||'null'))))return err('لم أجد بيانات قديمة هنا. افتح الموقع في المتصفح والنطاق الأصليين أو استخدم الاستيراد.');
+  checkSize(data);
+  if(!confirm('انقل فقط بياناتك الشخصية من هذا المتصفح إلى '+auth.currentUser.email+'؟ ستبقى النسخة المحلية القديمة.'))return;
+  busy=true;el('Move').disabled=true;
+  await F.runTransaction(db,async tx=>{if((await tx.get(ref)).exists())throw Error('توجد بيانات سحابية');tx.set(ref,{rev:1,payload:data})});
+  busy=false;location.reload()
+ }catch(ex){busy=false;el('Move').disabled=false;err(ex.code||ex.message)}
+};
+let scope='one';
+for(const [button,type] of [['Erase','all'],['Only','one']])el(button).onclick=()=>{
+ scope=type;danger(true);
+ el('Warning').textContent=type==='all'?tr('سيُحذف الحساب وبيانات المواقع الثلاثة نهائيًا. صدّر نسخك أولًا.','Permanently delete this account and all three cloud records. Export first.'):tr('حذف بيانات '+names[site]+' السحابية فقط؟ سيبقى حسابك وبيانات الموقعين الآخرين.','Delete only this site’s cloud data? Your account and other sites remain.')
+};
+el('Danger').onsubmit=async e=>{
+ e.preventDefault();if(deleting)return;
+ if(pending()||waiting||!navigator.onLine)return err(tr('أكمل المزامنة أولًا','Sync first'));
+ deleting=true;el('Confirm').disabled=el('Cancel').disabled=el('Close').disabled=true;
+ try{
+  const u=auth.currentUser;
+  await B.reauthenticateWithCredential(u,B.EmailAuthProvider.credential(u.email,el('Secret').value));
+  el('Secret').value='';await u.getIdToken(true);
+  const refs=(scope==='all'?Object.keys(keys):[site]).map(path);
+  await F.runTransaction(db,async tx=>{
+   const docs=await Promise.all(refs.map(r=>tx.get(r)));
+   for(const snap of docs){
+    if(snap.ref.path===ref.path&&(snap.data()?.rev??0)!==rev)throw Error('تغيّرت البيانات، أعد تحميل الصفحة');
+    if(snap.exists())tx.delete(snap.ref)
+   }
+  });
+  removed=true;ready=false;rev=0;deleting=false;
+  if(scope==='all'||site==='trades')for(const k of localPrefs)localStorage.removeItem('prefs/'+uid+'/'+k);
+  if(scope==='all'||site==='trades')for(const k of Object.keys(sessionStorage))if(k.startsWith('cm-session-'+uid+'-'))sessionStorage.removeItem(k);
+  if(scope==='all')await B.deleteUser(u);
+  location.reload()
+ }catch(ex){
+  el('Secret').value='';err(removed?'حُذفت بيانات السحابة وبقي الحساب. أعد محاولة الحذف.':tr('لم يتم الحذف. تحقق من كلمة المرور والقواعد. ','Deletion failed. ')+(ex.code||ex.message));
+  if(removed)panel.onclose=()=>location.reload()
+ }finally{deleting=false;el('Confirm').disabled=el('Cancel').disabled=el('Close').disabled=false}
+};
+B.onAuthStateChanged(auth,async u=>{
+ if(uid&&uid!==u?.uid){for(const k of Object.keys(sessionStorage))if(k.startsWith('cm-session-'+uid+'-'))sessionStorage.removeItem(k);ready=false;stops.forEach(fn=>fn());dirty=false;window.cmDiscard?.();panel.close();document.documentElement.classList.add('locked');location.reload();return}
+ if(!u){msg('');return}
+ if(uid)return;
+ uid=u.uid;
+ const prefix='cm-session-'+uid+'-';
+ window.portSession={getItem:k=>sessionStorage.getItem(prefix+k),setItem:(k,v)=>sessionStorage.setItem(prefix+k,v),removeItem:k=>sessionStorage.removeItem(prefix+k)};el('Pass').value='';el('Exit').hidden=el('Reload').hidden=false;el('Fields').hidden=true;
+ el('Avatar').textContent=u.email.slice(0,1).toUpperCase();el('User').textContent=u.email;
+ el('Title').dataset.cm=u.emailVerified?'حسابي|My account':'تأكيد البريد|Verify email';translate();
+ if(!u.emailVerified){el('Verify').hidden=false;msg('افتح رابط التحقق ثم اضغط تحديث · Verify email then reload');return}
+ msg('جارٍ تحميل الحساب · Loading');ref=path(site);
+ document.querySelectorAll('#cmStrip a').forEach(a=>a.addEventListener('click',async e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  if(window.cmPending?.())window.saveNow();
+  await flush();
+  if(!pending())location.assign(a.href);
+  else alert(tr('انتظر اكتمال الحفظ أولًا','Wait for sync first'));
+ }));
+ try{
+  await u.getIdToken(true);
+  const snap=await F.getDocFromServer(ref);
+  if(auth.currentUser?.uid!==uid)return;
+  rev=snap.data()?.rev??0;
+  if(site!=='capital')Object.assign(mem,pick(JSON.parse(snap.data()?.payload||'{}'),own));
+  for(const k of cacheKeys){const v=window.portSession.getItem(k);if(v!==null)mem[k]=v}
+  for(const k of localPrefs){const v=localStorage.getItem('prefs/'+uid+'/'+k);if(v!==null)mem[k]=v}
+  const script=document.createElement('script');script.textContent=el('Program').textContent;document.body.append(script);
+  if(site==='capital')apply(snap.data()?.payload||null);
+  else{window.portStart();last=payload();ready=true}
+  document.documentElement.classList.remove('locked');el('Gate').hidden=true;
+  el('Move').hidden=!!rev;
+  syncText();watch(site);
+  if(site==='summary'){watch('capital');watch('trades')}
+ }catch(e){console.error(e);msg('تعذر فتح الحساب. تحقق من قواعد Firestore · '+(e.code||e.message))}
+});
+}catch(e){msg('تعذر الاتصال بـ Firebase · '+e.message);el('Reload').hidden=false}
+</script></body></html>
